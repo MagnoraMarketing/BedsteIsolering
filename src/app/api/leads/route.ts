@@ -28,7 +28,8 @@ const calcInput = z.object({
 });
 
 const schema = z.object({
-  name: z.string().trim().min(2, "Angiv dit navn").max(120),
+  // Navn er valgfrit (prisberegneren beder kun om e-mail og telefon)
+  name: z.string().trim().max(120).optional(),
   phone: z.string().trim().min(8, "Angiv et gyldigt telefonnummer").max(30).regex(/^[+\d\s()-]+$/, "Angiv et gyldigt telefonnummer"),
   email: z.string().trim().email("Angiv en gyldig e-mail").max(200),
   message: z.string().trim().max(3000).optional(),
@@ -99,7 +100,7 @@ export async function POST(req: Request) {
   }
 
   const data = {
-      name: d.name,
+      name: d.name && d.name.length >= 2 ? d.name : "Ikke oplyst",
       phone: d.phone,
       email: d.email.toLowerCase(),
       message: d.message || null,
@@ -148,5 +149,6 @@ export async function POST(req: Request) {
   }
   if (stored && notified) await prisma.lead.update({ where: { id: lead.id }, data: { notifiedAt: new Date() } }).catch(() => {});
 
-  return NextResponse.json({ ok: true, id: lead.id, priceLow, priceHigh });
+  // Prisen returneres ikke til browseren – den formidles personligt af en rådgiver
+  return NextResponse.json({ ok: true, id: lead.id });
 }

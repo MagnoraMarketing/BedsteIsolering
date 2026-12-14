@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  ArrowLeft, ArrowRight, Check, CheckCircle2, Database, Home, Info, Loader2, Lock, PencilLine, Ruler, ShieldCheck, Sparkles, Thermometer, Users,
+  ArrowLeft, ArrowRight, Check, CheckCircle2, Database, Home, Info, Loader2, Lock, PencilLine, Ruler, ShieldCheck, Sparkles, Users,
 } from "lucide-react";
 import { AddressAutocomplete } from "./AddressAutocomplete";
 import { BuildingSketch } from "./BuildingSketch";
@@ -436,7 +436,7 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
                               onChange={(e) => setThickness((t) => ({ ...t, [s]: Number(e.target.value.replace(/\D/g, "")) || 0 }))}
                             />
                           </div>
-                          <p className="mt-1 text-xs text-stone-700/80">≈ {kr((cfg.thickness.pricePerM2Per100mm * (thickness[s] || 0)) / 100)}/m²{s === "hulmur" ? " · hulrum er typisk 75–125 mm" : s === "loft" ? " · anbefalet 250–300 mm" : ""}</p>
+                          <p className="mt-1 text-xs text-stone-700/80">{s === "hulmur" ? "Hulrum er typisk 75–125 mm" : s === "loft" ? "Anbefalet 250–300 mm" : "Typisk 100–200 mm"}</p>
                         </div>
                       ))}
                     </div>
@@ -476,7 +476,7 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
                 </div>
               </details>
 
-              <Nav onBack={() => go(3)} onNext={() => go(5)} nextLabel="Se din pris" />
+              <Nav onBack={() => go(3)} onNext={() => go(5)} nextLabel="Beregn min pris" />
             </div>
           )}
 
@@ -513,13 +513,6 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
               )}
             </div>
           </div>
-          {step >= 3 && result.totalMid > 0 && (
-            <div className="card p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-forest-600">Foreløbig vejledende pris</p>
-              <p className="mt-1 font-display text-2xl text-forest-900">{kr(result.totalLow)} – {kr(result.totalHigh)}</p>
-              {result.fradrag.value > 0 && <p className="mt-1 text-sm text-stone-700">Efter fradrag: {kr(result.afterFradragLow)} – {kr(result.afterFradragHigh)}</p>}
-            </div>
-          )}
           <div className="rounded-3xl bg-forest-800 p-5 text-sm text-white/80">
             <p className="flex items-center gap-2 font-semibold text-white"><ShieldCheck size={16} /> Ærlig, vejledende pris</p>
             <p className="mt-1.5">Vi bruger kun officielle data og dine egne svar. Den endelige pris får du i et skriftligt tilbud efter en faglig vurdering.</p>
@@ -578,13 +571,14 @@ function ResultStep({
   router: ReturnType<typeof useRouter>;
   sourcePath?: string;
 }) {
-  const [form, setForm] = useState({ name: "", phone: "", email: "", message: "", marketing: false, website: "" });
+  const [form, setForm] = useState({ phone: "", email: "", marketing: false, website: "" });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [sending, setSending] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const startedAt = useRef(Date.now());
   const billable = result.lines.filter((l) => l.eligible && l.areaM2 > 0);
   const consentText = "Ja tak, Fair Isolering må sende mig nyheder og gode råd om energiforbedring på e-mail. Samtykket kan altid trækkes tilbage.";
+  void cfg; // prisparametre bruges ikke længere i visningen – prisen sendes ikke til kunden på siden
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -597,10 +591,8 @@ function ResultStep({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: form.name,
           phone: form.phone,
           email: form.email,
-          message: form.message || undefined,
           address: house.address || undefined,
           addressId: house.addressId,
           postalCode: house.postalCode,
@@ -633,85 +625,40 @@ function ResultStep({
 
   return (
     <div className="animate-fade-up">
-      <p className="eyebrow"><CheckCircle2 size={15} /> Din vejledende pris</p>
-      {billable.length ? (
-        <>
-          <p className="mt-3 font-display text-4xl leading-tight text-forest-900 md:text-5xl">
-            {kr(result.totalLow)} <span className="text-forest-400">–</span> {kr(result.totalHigh)}
-          </p>
-          <p className="mt-2 text-stone-700">inkl. moms{result.discountLabel ? ` · inkl. ${result.discountLabel}` : ""}</p>
-        </>
-      ) : (
-        <p className="mt-3 text-xl text-forest-900">Den valgte løsning passer ikke til boligens vægtype – men vi hjælper gerne med at finde den rigtige.</p>
-      )}
+      <p className="eyebrow"><CheckCircle2 size={15} /> Din beregning er klar</p>
+      <h3 className="mt-3 font-display text-3xl leading-tight text-forest-900 md:text-4xl">Hvor skal vi sende din pris hen?</h3>
+      <p className="mt-2 text-stone-700">Vi har beregnet en vejledende pris ud fra BBR-data og dine svar. Indtast din e-mail og dit telefonnummer for at få den.</p>
 
+      {/* Hvad der er beregnet – uden beløb */}
       <div className="mt-6 divide-y divide-forest-900/10 rounded-2xl border border-forest-900/10">
         {result.lines.map((l) => (
-          <div key={l.key} className="flex flex-wrap items-start justify-between gap-3 p-4">
+          <div key={l.key} className="flex flex-wrap items-center justify-between gap-3 p-4">
             <div>
               <p className="font-semibold text-forest-900">{l.label}</p>
               <p className="text-sm text-stone-700">
                 {l.eligible ? `ca. ${l.areaM2} ${l.areaLabel}${l.thicknessMm ? ` · ${l.thicknessMm} mm` : ""}` : "Ikke mulig ud fra den valgte vægtype"}
               </p>
-              {l.note && <p className="mt-1 max-w-md text-sm text-stone-700/80">{l.note}</p>}
             </div>
-            {l.eligible && l.areaM2 > 0 && <p className="font-semibold text-forest-900">{kr(l.low)} – {kr(l.high)}</p>}
+            {l.eligible && l.areaM2 > 0 && (
+              <span aria-hidden className="select-none rounded-lg bg-forest-50 px-3 py-1 font-semibold text-forest-900/70 blur-[5px]">000.000 kr.</span>
+            )}
           </div>
         ))}
       </div>
-
       {billable.length > 0 && (
-        <div className="mt-5 grid gap-4 md:grid-cols-2">
-          {result.fradrag.enabled && (
-            <div className="rounded-2xl bg-forest-50 p-5">
-              <p className="text-sm font-semibold text-forest-900">Håndværkerfradrag {result.fradrag.year}</p>
-              <p className="mt-1 text-sm text-stone-700">
-                {result.fradrag.adults} voksne · arbejdsløn ca. {kr(result.laborTotal)} · fradrag op til {kr(result.fradrag.deductible)}
-              </p>
-              <p className="mt-3 text-sm text-stone-700">Skattebesparelse ca.</p>
-              <p className="font-display text-2xl text-forest-800">− {kr(result.fradrag.value)}</p>
-              <p className="mt-2 text-sm font-medium text-forest-900">Pris efter fradrag: {kr(result.afterFradragLow)} – {kr(result.afterFradragHigh)}</p>
-            </div>
-          )}
-          {result.savings.annualKr > 0 && (
-            <div className="rounded-2xl bg-clay-100/60 p-5">
-              <p className="flex items-center gap-2 text-sm font-semibold text-forest-900"><Thermometer size={16} /> Forventet besparelse</p>
-              <p className="mt-1 text-sm text-stone-700">ca. {result.savings.annualKwh.toLocaleString("da-DK")} kWh/år · {HEAT_LABELS[result.savings.heatSource]}</p>
-              <p className="mt-3 text-sm text-stone-700">Årlig besparelse ca.</p>
-              <p className="font-display text-2xl text-clay-700">{kr(result.savings.annualKr)}</p>
-              {result.savings.paybackYearsLow != null && (
-                <p className="mt-2 text-sm font-medium text-forest-900">Tilbagebetaling: ca. {result.savings.paybackYearsLow}–{result.savings.paybackYearsHigh} år · {result.savings.co2Kg.toLocaleString("da-DK")} kg CO₂/år</p>
-              )}
-            </div>
-          )}
-        </div>
+        <ul className="mt-4 grid gap-2 text-sm text-stone-700 sm:grid-cols-3">
+          <li className="flex items-center gap-2"><Check size={16} className="text-forest-600" /> Pris inkl. moms</li>
+          {result.fradrag.enabled && <li className="flex items-center gap-2"><Check size={16} className="text-forest-600" /> Håndværkerfradrag</li>}
+          {result.savings.annualKr > 0 && <li className="flex items-center gap-2"><Check size={16} className="text-forest-600" /> Årlig besparelse</li>}
+        </ul>
       )}
-
-      {(result.warnings.length > 0 || result.assumptions.length > 0) && (
-        <details className="mt-4 rounded-2xl border border-forest-900/10 p-4 text-sm text-stone-700">
-          <summary className="cursor-pointer font-semibold text-forest-900">Forudsætninger for beregningen</summary>
-          <ul className="mt-3 space-y-1.5">
-            {[...result.warnings, ...result.assumptions].map((a) => <li key={a} className="flex gap-2"><Info size={15} className="mt-0.5 shrink-0 text-forest-500" /> {a}</li>)}
-            <li className="flex gap-2"><Info size={15} className="mt-0.5 shrink-0 text-forest-500" /> Fradragets skatteværdi er sat til ca. {cfg.fradrag.taxValuePct} %. Se de gældende regler på skat.dk.</li>
-          </ul>
-        </details>
-      )}
-      <p className="mt-4 text-xs leading-relaxed text-stone-700/80">{cfg.disclaimer}</p>
 
       {/* Leadformular */}
       <form onSubmit={submit} noValidate className="mt-8 rounded-3xl bg-sand-100/70 p-5 md:p-7">
-        <h3 className="text-2xl text-forest-900">Få et gratis og uforpligtende tilbud</h3>
-        <p className="mt-1 text-[15px] text-stone-700">Vi kontakter dig – typisk inden for én hverdag – og aftaler en besigtigelse, så du får en fast pris.</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
-          <Input id="l-name" label="Navn" value={form.name} error={errors.name} autoComplete="name" onChange={(v) => setForm({ ...form, name: v })} />
+        <p className="flex items-center gap-2 text-lg font-semibold text-forest-900"><Lock size={18} /> Få din pris</p>
+        <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <Input id="l-email" label="E-mail" type="email" value={form.email} error={errors.email} autoComplete="email" onChange={(v) => setForm({ ...form, email: v })} />
           <Input id="l-phone" label="Telefon" type="tel" value={form.phone} error={errors.phone} autoComplete="tel" onChange={(v) => setForm({ ...form, phone: v })} />
-          <div className="sm:col-span-2">
-            <Input id="l-email" label="E-mail" type="email" value={form.email} error={errors.email} autoComplete="email" onChange={(v) => setForm({ ...form, email: v })} />
-          </div>
-          <div className="sm:col-span-2">
-            <label className="label" htmlFor="l-msg">Kommentar <span className="font-normal text-stone-700/60">(valgfri)</span></label>
-            <textarea id="l-msg" rows={3} className="input" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Fx hvornår du bedst kan kontaktes" />
-          </div>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={(e) => setForm({ ...form, website: e.target.value })} className="hidden" aria-hidden />
         </div>
         <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm text-stone-700">
@@ -719,13 +666,13 @@ function ResultStep({
           <span>{consentText}</span>
         </label>
         <p className="mt-3 text-xs text-stone-700/80">
-          Vi bruger dine oplysninger til at behandle din forespørgsel og give dig et tilbud. Vi videresælger aldrig dine data. Læs vores <Link href="/privatlivspolitik" className="underline">privatlivspolitik</Link>.
+          Vi bruger dine oplysninger og boligens BBR-data til at give dig en pris og kontakte dig om et tilbud. Vi videresælger aldrig dine data. Læs vores <Link href="/privatlivspolitik" className="underline">privatlivspolitik</Link>.
         </p>
         {err && <p role="alert" className="mt-4 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-800">{err}</p>}
         <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
           <button type="button" onClick={onBack} className="btn-ghost !px-5"><ArrowLeft size={17} /> Ret oplysninger</button>
           <button type="submit" disabled={sending} className="btn-primary">
-            {sending ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} />} Få mit tilbud
+            {sending ? <Loader2 size={18} className="animate-spin" /> : <ArrowRight size={18} />} Send og få min pris
           </button>
         </div>
       </form>
