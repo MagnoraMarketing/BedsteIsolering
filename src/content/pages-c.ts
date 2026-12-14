@@ -1,6 +1,7 @@
 import type { ServicePage } from "./types";
 
 export const loftPris: ServicePage = {
+  showVideo: true,
   path: "/loftisolering/pris",
   metaTitle: "Pris på loftisolering 2026 – hvad koster det pr. m²?",
   metaDescription: "Hvad koster loftisolering i 2026? Se prisniveau pr. m², hvad der påvirker prisen, regneeksempel og hvor meget du sparer. Få din pris ud fra BBR.",
@@ -59,6 +60,7 @@ Tilbagebetalingstiden er ofte kort – især hvis du opvarmer med olie, gas elle
 };
 
 export const efterPris: ServicePage = {
+  showVideo: true,
   path: "/efterisolering/pris",
   metaTitle: "Pris på efterisolering af ydervægge 2026 – udvendig og indvendig",
   metaDescription: "Hvad koster efterisolering af ydervægge i 2026? Se priser pr. m² for udvendig og indvendig efterisolering, hvad der påvirker prisen og hvad du sparer.",

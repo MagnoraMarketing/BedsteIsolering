@@ -1,6 +1,7 @@
 import type { ServicePage } from "./types";
 
 export const aeldreHuse: ServicePage = {
+  showVideo: true,
   path: "/isolering-af-aeldre-huse",
   metaTitle: "Isolering af ældre huse – murermestervilla, 30'er-hus m.m.",
   metaDescription: "Sådan isolerer du et ældre hus korrekt: massive mure, hulmur fra 30'erne, udnyttet tagetage og fugt. Få en faglig vurdering af dit hus.",
@@ -52,6 +53,7 @@ Det er bedre at sige nej til en opgave end at udføre en løsning, der skader hu
 };
 
 export const energioptimering: ServicePage = {
+  showVideo: true,
   path: "/energioptimering",
   metaTitle: "Energioptimering af bolig – den rigtige rækkefølge",
   metaDescription: "Energioptimering af dit hus: Isolering, tætning, varmekilde og vinduer i den rigtige rækkefølge. Få overblik og beregn din besparelse.",
@@ -165,6 +167,7 @@ Bemærk: Har du fået offentligt tilskud til et arbejde, kan du som udgangspunkt
 };
 
 export const fradrag: ServicePage = {
+  showVideo: true,
   path: "/haandvaerkerfradrag-isolering",
   metaTitle: "Håndværkerfradrag 2026 ved isolering – regler & beløb",
   metaDescription: "Håndværkerfradrag 2026 for isolering: beløbsgrænse pr. person, hvilke arbejder der er omfattet, krav til faktura og betaling, og hvad fradraget er værd.",
@@ -227,6 +230,7 @@ Fradraget indberettes på **skat.dk** under håndværkerfradrag, når du har bet
 };
 
 export const besparelse: ServicePage = {
+  showVideo: true,
   path: "/besparelse-ved-isolering",
   metaTitle: "Hvor meget kan man spare ved isolering? Beregn det her",
   metaDescription: "Beregn hvor meget du kan spare ved hulmursisolering og loftisolering. Gennemsigtig beregning ud fra U-værdier, graddage og din varmekilde.",

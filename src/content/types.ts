@@ -18,4 +18,6 @@ export interface ServicePage {
   cta: { title: string; text: string; button?: string };
   showCalculator?: boolean;
   showSavings?: boolean;
+  /** Vis præsentationsvideoen øverst i indholdet */
+  showVideo?: boolean;
 }
