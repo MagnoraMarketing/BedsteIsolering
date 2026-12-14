@@ -116,6 +116,30 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* VIDEO – derfor kan det betale sig */}
+      <section className="bg-forest-50/70 py-16 md:py-24">
+        <div className="container-x grid items-center gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <Reveal>
+            <p className="eyebrow">Derfor kan det betale sig</p>
+            <h2 className="mt-3 text-4xl leading-tight text-forest-900 md:text-5xl">Hold på varmen – og på pengene</h2>
+            <p className="mt-4 text-lg text-stone-700">Energipriserne stiger, og i mange huse siver varmen ud gennem vægge og loft. Med hulmurs- og loftisolering falder varmeregningen, du får håndværkerfradrag for arbejdslønnen, og indeklimaet bliver bedre.</p>
+            <a href="#beregner" className="btn-primary mt-6">Beregn din pris <ArrowRight size={17} /></a>
+          </Reveal>
+          <Reveal delay={80}>
+            <video
+              className="aspect-video w-full rounded-3xl bg-forest-900 shadow-xl"
+              controls
+              playsInline
+              preload="metadata"
+              poster="/video/fair-isolering-poster.jpg"
+              aria-label="Video: derfor kan det betale sig at isolere"
+            >
+              <source src="/video/fair-isolering.mp4" type="video/mp4" />
+            </video>
+          </Reveal>
+        </div>
+      </section>
+
       {/* 2. PRISBEREGNER */}
       <section id="beregner" className="scroll-mt-20 py-16 md:py-24">
         <div className="container-x">
