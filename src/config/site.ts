@@ -43,6 +43,9 @@ export const mainNav = [
     href: "/hulmursisolering/pris",
     children: [
       { label: "Pris på hulmursisolering", href: "/hulmursisolering/pris", desc: "Hvad bestemmer prisen?" },
+      { label: "Pris på loftisolering", href: "/loftisolering/pris", desc: "Pris pr. m² og regneeksempel" },
+      { label: "Pris på efterisolering", href: "/efterisolering/pris", desc: "Udvendig og indvendig" },
+      { label: "Gratis besigtigelse", href: "/gratis-besigtigelse", desc: "Sådan foregår kundebesøget" },
       { label: "Hvor meget kan du spare?", href: "/besparelse-ved-isolering", desc: "Beregn din årlige besparelse" },
       { label: "Håndværkerfradrag", href: "/haandvaerkerfradrag-isolering", desc: "Fradrag for arbejdsløn" },
       { label: "Tilskud til isolering", href: "/tilskud-til-isolering", desc: "Ordninger og betingelser" },

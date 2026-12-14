@@ -21,6 +21,9 @@ const cols = [
     links: [
       ["Prisberegner", "/prisberegner"],
       ["Pris på hulmursisolering", "/hulmursisolering/pris"],
+      ["Pris på loftisolering", "/loftisolering/pris"],
+      ["Pris på efterisolering", "/efterisolering/pris"],
+      ["Gratis besigtigelse", "/gratis-besigtigelse"],
       ["Hvor meget kan du spare?", "/besparelse-ved-isolering"],
       ["Håndværkerfradrag", "/haandvaerkerfradrag-isolering"],
       ["Tilskud til isolering", "/tilskud-til-isolering"],

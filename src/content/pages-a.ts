@@ -63,7 +63,7 @@ Se en uddybning på siden [pris på hulmursisolering](/hulmursisolering/pris), e
     { q: "Er hulmursisolering omfattet af håndværkerfradrag?", a: "Ja, isolering af ydervægge er omfattet af den grønne del af håndværkerfradraget. Fradraget gælder arbejdslønnen, ikke materialerne." },
     { q: "Hvad hvis mit hus allerede er hulmursisoleret?", a: "Ældre hulmursisolering kan være sunket sammen eller ufuldstændig. Ved en boreprøve kan vi se, om der er hulrum, der kan efterfyldes. Er huset fuldt isoleret, siger vi det ærligt." },
   ],
-  related: ["/hulmursisolering/pris", "/besparelse-ved-isolering", "/loftisolering", "/haandvaerkerfradrag-isolering"],
+  related: ["/hulmursisolering/pris", "/gratis-besigtigelse", "/loftisolering", "/haandvaerkerfradrag-isolering"],
   cta: { title: "Er dit hus egnet til hulmursisolering?", text: "Indtast adressen, og se BBR-data, sandsynlig vægtype og et vejledende prisinterval på under et minut." },
 };
 
@@ -189,7 +189,7 @@ Loftisolering er omfattet af [håndværkerfradraget](/haandvaerkerfradrag-isoler
     { q: "Hvor lang tid tager loftisolering?", a: "Et almindeligt loft kan typisk isoleres på en halv til én dag." },
     { q: "Kan man isolere et fladt tag?", a: "Ja, ofte ved indblæsning i tagkonstruktionen. Det kræver en vurdering af ventilation og konstruktion. Beregneren markerer, når BBR registrerer taget som tagpap med lille hældning." },
   ],
-  related: ["/hulmursisolering", "/efterisolering", "/besparelse-ved-isolering", "/haandvaerkerfradrag-isolering"],
+  related: ["/hulmursisolering", "/efterisolering", "/loftisolering/pris", "/haandvaerkerfradrag-isolering"],
   cta: { title: "Hvad koster det at isolere dit loft?", text: "Beregneren henter loftets areal fra BBR. Du kan selv vælge den ønskede tykkelse i millimeter." },
 };
 
@@ -245,6 +245,6 @@ Den rigtige rækkefølge afhænger af huset. Se vores guide til [energioptimerin
     { q: "Er indvendig efterisolering en god idé?", a: "Det kan være det eneste mulige i bevaringsværdige huse, men det skal udføres korrekt for at undgå fugtproblemer. Vi anbefaler det kun efter en grundig vurdering." },
     { q: "Hvad giver mest: loft eller vægge?", a: "Loftisolering er ofte billigst pr. sparet kWh. Har huset uisoleret hulmur, er hulmursisolering også meget rentabel. Efterisolering af massive vægge er dyrere, men kan give stor komfortforbedring." },
   ],
-  related: ["/isolering-af-aeldre-huse", "/loftisolering", "/energioptimering", "/tilskud-til-isolering"],
+  related: ["/isolering-af-aeldre-huse", "/loftisolering", "/efterisolering/pris", "/tilskud-til-isolering"],
   cta: { title: "Få vurderet dit hus", text: "Beregneren viser ydervæggens materiale fra BBR og foreslår den rigtige løsning." },
 };
