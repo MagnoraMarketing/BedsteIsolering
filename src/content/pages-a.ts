@@ -1,6 +1,7 @@
 import type { ServicePage } from "./types";
 
 export const hulmursisolering: ServicePage = {
+  showVideo: true,
   path: "/hulmursisolering",
   metaTitle: "Hulmursisolering – pris, metode og egnethed (2026)",
   metaDescription: "Hulmursisolering af murede huse: Sådan foregår det, hvilke huse er egnede, og hvad koster det? Beregn en vejledende pris ud fra din adresse.",
@@ -68,6 +69,7 @@ Se en uddybning på siden [pris på hulmursisolering](/hulmursisolering/pris), e
 };
 
 export const hulmurPris: ServicePage = {
+  showVideo: true,
   path: "/hulmursisolering/pris",
   metaTitle: "Pris på hulmursisolering 2026 – hvad koster det?",
   metaDescription: "Hvad koster hulmursisolering i 2026? Se hvad der bestemmer prisen, eksempler pr. m² og beregn et vejledende prisinterval for dit eget hus.",
@@ -131,6 +133,7 @@ Hos Fair Isolering er alle punkter med i tilbuddet, og prisen ændrer sig ikke u
 };
 
 export const loftisolering: ServicePage = {
+  showVideo: true,
   path: "/loftisolering",
   metaTitle: "Loftisolering – pris, tykkelse og besparelse (2026)",
   metaDescription: "Loftisolering med indblæsning eller måtter. Se hvor meget isolering dit loft bør have, hvad det koster, og beregn din pris ud fra BBR.",
@@ -194,6 +197,7 @@ Loftisolering er omfattet af [håndværkerfradraget](/haandvaerkerfradrag-isoler
 };
 
 export const efterisolering: ServicePage = {
+  showVideo: true,
   path: "/efterisolering",
   metaTitle: "Efterisolering af hus – ydervægge, loft og gulv",
   metaDescription: "Efterisolering af ydervægge, lette facader, loft og gulv. Få overblik over metoderne, hvornår de giver mening, og beregn en vejledende pris.",

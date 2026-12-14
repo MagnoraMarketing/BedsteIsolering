@@ -8,6 +8,7 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { Visual } from "@/components/ui/Visual";
 import { Reveal } from "@/components/ui/Reveal";
+import { PresentationVideo } from "@/components/ui/PresentationVideo";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { Calculator } from "@/components/calculator/Calculator";
 import { SavingsCalculator } from "@/components/calculator/SavingsCalculator";
@@ -69,14 +70,17 @@ export function ServicePageView({ page }: { page: ServicePage }) {
 
       {/* Indhold */}
       <section className="container-x grid gap-12 py-16 md:py-20 lg:grid-cols-[1fr_340px]">
-        <article className="prose-fair max-w-3xl">
-          {page.sections.map((s) => (
-            <Reveal key={s.h2}>
-              <h2>{s.h2}</h2>
-              <div dangerouslySetInnerHTML={{ __html: md(s.body) }} />
-            </Reveal>
-          ))}
-        </article>
+        <div className="min-w-0 max-w-3xl">
+          {page.showVideo && <PresentationVideo className="mb-12" />}
+          <article className="prose-fair">
+            {page.sections.map((s) => (
+              <Reveal key={s.h2}>
+                <h2>{s.h2}</h2>
+                <div dangerouslySetInnerHTML={{ __html: md(s.body) }} />
+              </Reveal>
+            ))}
+          </article>
+        </div>
         <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           <div className="card p-6">
             <p className="font-display text-xl text-forest-900">Beregn din pris på 1 minut</p>
