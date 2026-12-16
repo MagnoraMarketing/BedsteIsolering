@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { prisma } from "@/lib/db";
-import { STATUS, STATUS_KEYS, SERVICE_LABEL } from "@/lib/lead-status";
+import { STATUS, STATUS_KEYS, SERVICE_LABEL, bookingLabel } from "@/lib/lead-status";
 
 const kr = (n?: number | null) => (n ? `${n.toLocaleString("da-DK")} kr.` : "–");
 
 export default async function Dashboard() {
   const since = new Date(Date.now() - 30 * 864e5);
-  const [byStatus, last30, latest, pipeline] = await Promise.all([
+  const [byStatus, last30, latest, pipeline, upcoming] = await Promise.all([
     prisma.lead.groupBy({ by: ["status"], _count: true }),
     prisma.lead.count({ where: { createdAt: { gte: since } } }),
     prisma.lead.findMany({ orderBy: { createdAt: "desc" }, take: 8 }),
     prisma.lead.aggregate({ where: { status: { in: ["NY", "KONTAKTET", "TILBUD_SENDT", "OPFOELGNING"] } }, _sum: { priceLow: true, priceHigh: true } }),
+    prisma.lead.findMany({ where: { bookingStart: { gte: new Date() }, bookingStatus: { not: "aflyst" } }, orderBy: { bookingStart: "asc" }, take: 6 }),
   ]);
   const count = (s: string) => byStatus.find((b) => b.status === s)?._count ?? 0;
   const won = count("VUNDET");
@@ -29,6 +30,19 @@ export default async function Dashboard() {
           <Link key={s} href={`/admin/leads?status=${s}`} className={`rounded-full px-3 py-1.5 text-sm font-medium ${STATUS[s].cls}`}>{STATUS[s].label}: {count(s)}</Link>
         ))}
       </div>
+      {upcoming.length > 0 && (
+        <>
+          <h2 className="mt-10 font-sans text-lg font-semibold text-forest-900">Kommende besigtigelser</h2>
+          <div className="card mt-3 divide-y divide-forest-900/5">
+            {upcoming.map((l) => (
+              <Link key={l.id} href={`/admin/leads/${l.id}`} className="flex flex-wrap items-center justify-between gap-3 p-4 hover:bg-forest-50/50">
+                <span><span className="font-semibold text-forest-900">{l.name}</span><span className="block text-sm text-stone-700">{l.address ?? l.email}</span></span>
+                <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${bookingLabel(l)!.cls}`}>{bookingLabel(l)!.text}</span>
+              </Link>
+            ))}
+          </div>
+        </>
+      )}
       <h2 className="mt-10 font-sans text-lg font-semibold text-forest-900">Seneste leads</h2>
       <div className="card mt-3 divide-y divide-forest-900/5">
         {latest.length === 0 && <p className="p-5 text-stone-700">Ingen leads endnu.</p>}
