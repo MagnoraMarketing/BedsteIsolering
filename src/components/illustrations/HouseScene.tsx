@@ -1,6 +1,6 @@
 /**
  * Tegnet illustration af et dansk murstenshus med snit gennem hulmur og loft.
- * Bruges som standard indtil Fair Isolering har egne fotos (se src/config/images.ts).
+ * Bruges som standard indtil kunden har egne fotos (se src/config/images.ts).
  */
 type Focus = "both" | "wall" | "attic" | "none";
 
@@ -76,7 +76,7 @@ export function HouseScene({ focus = "both", className = "", title = "Illustrati
           </g>
         ))}
         {/* dør */}
-        <rect x="318" y="284" width="46" height="92" rx="3" fill="#1f3d2f" />
+        <rect x="318" y="284" width="46" height="92" rx="3" style={{ fill: "var(--color-forest-800)" }} />
         <rect x="324" y="292" width="34" height="34" rx="2" fill="url(#hs-window)" opacity=".85" />
         <circle cx="356" cy="338" r="2.6" fill="#e7a77c" />
         <rect x="310" y="376" width="62" height="6" rx="2" fill="#d4c5ac" />
@@ -89,13 +89,13 @@ export function HouseScene({ focus = "both", className = "", title = "Illustrati
           <path d="M140 216h14v160h-14z" fill="url(#hs-brick)" />
           <path d="M154 216h12v160h-12z" fill="url(#hs-insul)" />
           <path d="M166 216h14v160h-14z" fill="#d9c7b3" />
-          <path d="M140 216h40v160h-40z" fill="none" stroke="#1f3d2f" strokeWidth="1.5" strokeDasharray="4 3" />
+          <path d="M140 216h40v160h-40z" fill="none" style={{ stroke: "var(--color-forest-800)" }} strokeWidth="1.5" strokeDasharray="4 3" />
           <g transform="translate(36 232)">
-            <rect width="92" height="30" rx="15" fill="#1f3d2f" />
+            <rect width="92" height="30" rx="15" style={{ fill: "var(--color-forest-800)" }} />
             <text x="46" y="20" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontSize="13" fontWeight="600" fill="#fff">Hulmur</text>
           </g>
-          <path d="M128 247h26" stroke="#1f3d2f" strokeWidth="1.5" />
-          <circle cx="158" cy="247" r="4" fill="#c06a3c" stroke="#fff" strokeWidth="1.5" />
+          <path d="M128 247h26" style={{ stroke: "var(--color-forest-800)" }} strokeWidth="1.5" />
+          <circle cx="158" cy="247" r="4" style={{ fill: "var(--color-clay-500)" }} stroke="#fff" strokeWidth="1.5" />
         </g>
       )}
 
@@ -103,13 +103,13 @@ export function HouseScene({ focus = "both", className = "", title = "Illustrati
       {showAttic && (
         <g>
           <path d="M176 206h288l-20-11H196Z" fill="url(#hs-insul)" />
-          <path d="M176 206h288" stroke="#1f3d2f" strokeWidth="1.5" strokeDasharray="4 3" />
+          <path d="M176 206h288" style={{ stroke: "var(--color-forest-800)" }} strokeWidth="1.5" strokeDasharray="4 3" />
           <g transform="translate(478 168)">
-            <rect width="80" height="30" rx="15" fill="#1f3d2f" />
+            <rect width="80" height="30" rx="15" style={{ fill: "var(--color-forest-800)" }} />
             <text x="40" y="20" textAnchor="middle" fontFamily="var(--font-inter), sans-serif" fontSize="13" fontWeight="600" fill="#fff">Loft</text>
           </g>
-          <path d="M478 183h-22l-10 14" fill="none" stroke="#1f3d2f" strokeWidth="1.5" />
-          <circle cx="444" cy="200" r="4" fill="#c06a3c" stroke="#fff" strokeWidth="1.5" />
+          <path d="M478 183h-22l-10 14" fill="none" style={{ stroke: "var(--color-forest-800)" }} strokeWidth="1.5" />
+          <circle cx="444" cy="200" r="4" style={{ fill: "var(--color-clay-500)" }} stroke="#fff" strokeWidth="1.5" />
         </g>
       )}
 

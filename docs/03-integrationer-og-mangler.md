@@ -1,14 +1,14 @@
 # Integrationer, opsætning og manglende oplysninger
 
-## 1. Hvad mangler fra Fair Isolering (før lancering)
+## 1. Hvad mangler fra kunden (før lancering)
 
 Sitet viser **kun** oplysninger, der er sat i konfigurationen – intet er opfundet. Følgende skal leveres:
 
 | Mangler | Hvor det sættes | Konsekvens indtil da |
 |---|---|---|
-| Telefonnummer | `NEXT_PUBLIC_COMPANY_PHONE` | Telefonknapper skjules; mobil-CTA viser kun "Beregn pris" |
-| E-mail | `NEXT_PUBLIC_COMPANY_EMAIL` | Skjules i footer/kontakt |
-| Adresse + CVR | `NEXT_PUBLIC_COMPANY_STREET/POSTAL/CITY/CVR` | Mangler i footer og LocalBusiness-schema (vigtigt for lokal SEO og e-handelsloven) |
+| Telefonnummer | `kunde.json` → `kontakt.telefon` | Telefonknapper skjules; mobil-CTA viser kun "Beregn pris" |
+| E-mail | `kunde.json` → `kontakt.email` | Skjules i footer/kontakt |
+| Adresse + CVR | `kunde.json` → `kontakt.adresse/postnr/by`, `virksomhed.cvr` | Mangler i footer og LocalBusiness-schema (vigtigt for lokal SEO og e-handelsloven) |
 | Modtager af leads | `LEAD_NOTIFY_EMAIL` + mailudbyder (`RESEND_API_KEY` eller `SMTP_*`) | Leads gemmes i databasen, men der sendes ingen mail |
 | Rigtige fotos af hold, biler, udførte opgaver | `public/images/` + `src/config/images.ts` | Der vises illustrationer i stedet |
 | Garanti, certificeringer, forsikring | `src/config/trust.ts` | Tillidsboksene skjules |
@@ -67,6 +67,6 @@ Billeder hentes server-side (nøglen eksponeres aldrig) og caches.
 - **Hosting:** Vercel (Next.js SSR/ISR) – region `fra1`/`arn1`.
 - **Database:** Neon eller Supabase Postgres (EU-region). `DATABASE_URL` sættes i Vercel.
 - **Første deploy:** `npm run db:migrate` og `npm run db:seed` (indlæser standardpriser og 9 artikler).
-- **Domæne:** sæt `NEXT_PUBLIC_SITE_URL=https://fairisolering.dk`. robots.txt tillader først indeksering, når URL'en indeholder fairisolering.dk – preview-miljøer indekseres aldrig.
+- **Domæne:** sæt `domaene.url` i `kunde.json`. robots.txt og meta-robots tillader kun indeksering på Vercel-produktion (`VERCEL_ENV=production`) eller med `INDEXERING=on` – preview-/demo-miljøer indekseres aldrig.
 - **Databehandleraftaler:** hosting, database, mailudbyder, Google (Analytics/Maps) og DanskAdresseAPI.
 - Hemmelige nøgler ligger kun i miljøvariabler – aldrig i koden eller i browseren.

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Konfigurerbar prismodel. Gemmes i databasen (PricingConfig) og redigeres i /admin/priser.
- * Standardværdierne er vejledende markedsniveauer og SKAL kalibreres af Fair Isolering før lancering.
+ * Standardværdierne er vejledende markedsniveauer og SKAL kalibreres af kunden før lancering.
  * Alle priser er inkl. moms.
  */
 

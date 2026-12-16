@@ -1,4 +1,9 @@
-# Fair Isolering – website med BBR-prisberegner
+# Isoleringsfirma – website-skabelon med BBR-prisberegner
+
+Universel hjemmeside til isoleringsvirksomheder. **Alt kundespecifikt ligger i `kunde.json`** – firmanavn,
+kontakt, åbningstider, Google-bedømmelse og -anmeldelser, områder og farver. En ny kunde kan sættes op
+ud fra deres Google Maps-profil med `npm run kunde:fra-maps -- "<link>"`.
+Se **`docs/00-tilpas-til-ny-kunde.md`** (mennesker) og **`AGENTS.md`** (AI-agenter).
 
 Next.js 15 (App Router, SSR/ISR) · TypeScript · Tailwind CSS v4 · Prisma + PostgreSQL.
 
@@ -10,9 +15,10 @@ Next.js 15 (App Router, SSR/ISR) · TypeScript · Tailwind CSS v4 · Prisma + Po
 - Administration: leads med status, prisparametre, blog, anmeldelser
 
 Dokumentation i `docs/`:
+0. `00-tilpas-til-ny-kunde.md` – **tilpas sitet til en ny kunde ud fra Google Maps**
 1. `01-seo-og-konkurrentanalyse.md` – konkurrenter, søgeord, strategi
 2. `02-sitemap-og-informationsarkitektur.md`
-3. `03-integrationer-og-mangler.md` – **API'er, nøgler og hvad Fair Isolering skal levere**
+3. `03-integrationer-og-mangler.md` – **API'er, nøgler og hvad kunden skal levere**
 4. `screenshots/` – desktop, mobil og admin
 
 ## Kom i gang
@@ -32,10 +38,14 @@ Admin: http://localhost:3000/admin (adgangskode fra `ADMIN_PASSWORD`).
 | `npm test` | Enhedstest af prismotoren |
 | `npm run typecheck` / `lint` | TypeScript / ESLint |
 | `npm run db:migrate` / `db:seed` | Database |
+| `npm run kunde:fra-maps -- "<link>"` | Udfyld `kunde.json` fra Google Maps |
+| `npm run kunde:tjek` | Validér `kunde.json` |
 
 ## Vigtige filer
 - `src/lib/pricing/config.ts` – prismodellens felter og standardværdier (redigeres i admin)
 - `src/lib/pricing/engine.ts` – beregningen (deles af browser og server)
 - `src/lib/integrations/` – adresse, BBR og husbillede
 - `src/content/` – tekster til service- og områdesider; `content/blog/` – startartikler
-- `src/config/site.ts`, `trust.ts`, `images.ts` – virksomhedsdata, garantier og fotos
+- `kunde.json` – **al kundedata** (valideres af `src/config/kunde.ts`; `npm run kunde:tjek`)
+- `kunder/` – gemte kundeprofiler
+- `src/config/site.ts`, `trust.ts`, `images.ts` – læser fra `kunde.json`; fotos angives i `images.ts`

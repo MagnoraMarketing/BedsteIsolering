@@ -94,7 +94,7 @@ function leadHtml(lead: Lead) {
     k === "Telefon" ? [k, `<a href="tel:${esc(v)}">${esc(v)}</a>`] : k === "E-mail" ? [k, `<a href="mailto:${esc(v)}">${esc(v)}</a>`] : [k, esc(v)],
   );
   return `<div style="font-family:system-ui,sans-serif;max-width:620px">
-<h2 style="color:#1f3d2f;margin:0 0 4px">Nyt lead fra fairisolering.dk</h2>
+<h2 style="color:#1f3d2f;margin:0 0 4px">Nyt lead fra ${site.domain}</h2>
 <p style="margin:0 0 12px;color:#666">Ring kunden op og giv prisen personligt.</p>
 <table cellpadding="8" style="border-collapse:collapse;width:100%;font-size:14px">
 ${rows.map(([k, v]) => `<tr><td style="border-bottom:1px solid #eee;color:#666;width:220px">${k}</td><td style="border-bottom:1px solid #eee">${v}</td></tr>`).join("")}

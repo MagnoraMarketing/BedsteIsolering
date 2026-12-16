@@ -6,8 +6,8 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { phoneHref, site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Kontakt Fair Isolering – få et uforpligtende tilbud",
-  description: "Kontakt Fair Isolering om hulmursisolering, loftisolering og efterisolering. Vi ringer dig op og aftaler en gratis besigtigelse.",
+  title: `Kontakt ${site.name} – få et uforpligtende tilbud`,
+  description: `Kontakt ${site.name} om hulmursisolering, loftisolering og efterisolering. Vi ringer dig op og aftaler en gratis besigtigelse.`,
   alternates: { canonical: "/kontakt" },
 };
 

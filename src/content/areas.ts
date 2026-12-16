@@ -1,8 +1,9 @@
 import type { FaqItem } from "@/components/ui/Faq";
+import { kunde } from "@/config/kunde";
 
 /**
  * Geografiske landingssider. Hvert område har unikt indhold om lokal byggeskik og forhold,
- * så siderne ikke bliver tynde "doorway pages". Ret/udvid listen så den matcher Fair Isolerings reelle serviceområde.
+ * så siderne ikke bliver tynde "doorway pages". Hvilke områder der vises, styres af omraader.landingssider i /kunde.json, så de matcher kundens reelle serviceområde.
  */
 export interface Area {
   slug: string;
@@ -17,7 +18,7 @@ export interface Area {
   faq: FaqItem[];
 }
 
-export const areas: Area[] = [
+const allAreas: Area[] = [
   {
     slug: "koebenhavn",
     name: "København",
@@ -145,5 +146,10 @@ export const areas: Area[] = [
     ],
   },
 ];
+
+/** Kun de områder, kunden faktisk dækker (rækkefølge som i kunde.json). */
+export const areas: Area[] = kunde.omraader.landingssider
+  .map((slug) => allAreas.find((a) => a.slug === slug))
+  .filter((a): a is Area => Boolean(a));
 
 export const getArea = (slug: string) => areas.find((a) => a.slug === slug);

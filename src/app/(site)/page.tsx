@@ -19,7 +19,7 @@ import { defaultPricing } from "@/lib/pricing/config";
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: { absolute: "Hulmursisolering & loftisolering – beregn din pris | Fair Isolering" },
+  title: { absolute: `Hulmursisolering & loftisolering – beregn din pris | ${site.name}` },
   description: "Få et varmere hjem og spar på varmeregningen. Beregn en vejledende pris på hulmursisolering og loftisolering ud fra BBR-data om din bolig – inkl. håndværkerfradrag.",
   alternates: { canonical: "/" },
 };
@@ -58,7 +58,21 @@ const faq: FaqItem[] = [
   { q: "Videresælger I mine oplysninger?", a: "Nej. Dine oplysninger bruges kun til at behandle din henvendelse og give dig et tilbud. Læs mere i vores privatlivspolitik." },
 ];
 
-async function getReviews() {
+type ShownReview = { id: string; author: string; city: string | null; rating: number; text: string; source: string; sourceUrl: string | null; reviewDate: Date };
+
+/** Anmeldelser kopieret ordret fra kundens Google-profil (kunde.json → google.anmeldelser). */
+const googleReviews: ShownReview[] = site.google.anmeldelser.map((r, i) => ({
+  id: `google-${i}`,
+  author: r.forfatter,
+  city: null,
+  rating: r.bedoemmelse,
+  text: r.tekst,
+  source: r.kilde,
+  sourceUrl: r.link ?? site.google.mapsUrl ?? null,
+  reviewDate: new Date(r.dato.length === 7 ? `${r.dato}-01` : r.dato),
+}));
+
+async function getDbReviews(): Promise<ShownReview[]> {
   try {
     return await prisma.review.findMany({ where: { verified: true, published: true }, orderBy: { reviewDate: "desc" }, take: 6 });
   } catch {
@@ -67,7 +81,8 @@ async function getReviews() {
 }
 
 export default async function HomePage() {
-  const reviews = await getReviews();
+  const reviews = [...googleReviews, ...(await getDbReviews())].slice(0, 6);
+  const g = site.google;
   const tel = phoneHref();
   const f = defaultPricing.fradrag;
 
@@ -97,6 +112,9 @@ export default async function HomePage() {
               <li className="inline-flex items-center gap-1.5"><BadgeCheck size={16} className="text-forest-600" /> Gratis besigtigelse</li>
               <li className="inline-flex items-center gap-1.5"><BadgeCheck size={16} className="text-forest-600" /> Fast pris i tilbuddet</li>
               <li className="inline-flex items-center gap-1.5"><BadgeCheck size={16} className="text-forest-600" /> Håndværkerfradrag</li>
+              {g.bedoemmelse && g.antalAnmeldelser && g.mapsUrl && (
+                <li><a href={g.mapsUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 hover:underline"><Star size={16} className="text-clay-500" fill="currentColor" /> {g.bedoemmelse.toLocaleString("da-DK")} på Google ({g.antalAnmeldelser} anmeldelser)</a></li>
+              )}
             </ul>
           </div>
           <div className="relative animate-fade-up [animation-delay:120ms]">
@@ -126,16 +144,20 @@ export default async function HomePage() {
             <a href="#beregner" className="btn-primary mt-6">Beregn din pris <ArrowRight size={17} /></a>
           </Reveal>
           <Reveal delay={80}>
-            <video
-              className="aspect-video w-full rounded-3xl bg-forest-900 shadow-xl"
-              controls
-              playsInline
-              preload="metadata"
-              poster="/video/fair-isolering-poster.jpg"
-              aria-label="Video: derfor kan det betale sig at isolere"
-            >
-              <source src="/video/fair-isolering.mp4" type="video/mp4" />
-            </video>
+            {site.video ? (
+              <video
+                className="aspect-video w-full rounded-3xl bg-forest-900 shadow-xl"
+                controls
+                playsInline
+                preload="metadata"
+                poster={site.video.poster}
+                aria-label="Video: derfor kan det betale sig at isolere"
+              >
+                <source src={site.video.mp4} type="video/mp4" />
+              </video>
+            ) : (
+              <div className="relative aspect-video overflow-hidden rounded-3xl shadow-xl"><Visual k="besparelse" /></div>
+            )}
           </Reveal>
         </div>
       </section>
@@ -184,10 +206,10 @@ export default async function HomePage() {
       <section className="py-16 md:py-24">
         <div className="container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
           <Reveal className="lg:sticky lg:top-28 lg:self-start">
-            <p className="eyebrow">Hvorfor Fair Isolering?</p>
-            <h2 className="mt-3 text-4xl leading-tight text-forest-900 md:text-5xl">Fair betyder ærlig rådgivning og en pris, der holder</h2>
+            <p className="eyebrow">Hvorfor {site.name}?</p>
+            <h2 className="mt-3 text-4xl leading-tight text-forest-900 md:text-5xl">Ærlig rådgivning og en pris, der holder</h2>
             <p className="mt-5 text-lg text-stone-700">Vi vil hellere sige nej til en opgave end udføre en løsning, der ikke passer til dit hus. Det er hele idéen bag navnet.</p>
-            <Link href="/om-os" className="btn-ghost mt-8">Mød Fair Isolering <ArrowRight size={17} /></Link>
+            <Link href="/om-os" className="btn-ghost mt-8">Mød {site.name} <ArrowRight size={17} /></Link>
           </Reveal>
           <div className="grid gap-4 sm:grid-cols-2">
             {why.map((w, i) => (
@@ -301,7 +323,10 @@ export default async function HomePage() {
                 <h2 className="mt-3 text-4xl text-forest-900 md:text-5xl">Det siger vores kunder</h2>
                 <p className="mt-2 text-sm text-stone-700">Kun verificerede anmeldelser med link til kilden.</p>
               </div>
-              {trust.trustpilotUrl && <a href={trust.trustpilotUrl} target="_blank" rel="noopener" className="btn-ghost">Se alle på Trustpilot</a>}
+              <div className="flex flex-wrap gap-3">
+                {g.mapsUrl && <a href={g.mapsUrl} target="_blank" rel="noopener" className="btn-ghost">{g.bedoemmelse && g.antalAnmeldelser ? `${g.bedoemmelse.toLocaleString("da-DK")} ★ · ${g.antalAnmeldelser} anmeldelser på Google` : "Se alle på Google"}</a>}
+                {trust.trustpilotUrl && <a href={trust.trustpilotUrl} target="_blank" rel="noopener" className="btn-ghost">Se alle på Trustpilot</a>}
+              </div>
             </Reveal>
             <div className="mt-10 grid gap-5 md:grid-cols-3">
               {reviews.map((r) => (

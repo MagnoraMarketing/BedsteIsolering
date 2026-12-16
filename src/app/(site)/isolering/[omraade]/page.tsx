@@ -91,9 +91,9 @@ export default async function AreaPage({ params }: { params: Promise<{ omraade: 
           <div>
             <h2 className="text-3xl text-forest-900">Få vurderet din bolig i {a.name}</h2>
             <p className="mt-3 text-stone-700">Vi ringer dig op og aftaler en gratis besigtigelse.</p>
-            <p className="mt-6 text-sm text-stone-700">Andre områder: {areas.filter((x) => x.slug !== a.slug).map((x, i, arr) => (
+            {areas.length > 1 && <p className="mt-6 text-sm text-stone-700">Andre områder: {areas.filter((x) => x.slug !== a.slug).map((x, i, arr) => (
               <span key={x.slug}><Link href={`/isolering/${x.slug}`} className="underline">{x.name}</Link>{i < arr.length - 1 ? ", " : ""}</span>
-            ))}</p>
+            ))}</p>}
           </div>
           <ContactForm source={`omraade:${a.slug}`} />
         </div>

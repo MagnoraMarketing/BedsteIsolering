@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CookieSettingsLink } from "@/components/consent/CookieConsent";
 import { md } from "@/lib/markdown";
+import { site } from "@/config/site";
 
-export const metadata: Metadata = { title: "Cookiepolitik", description: "Sådan bruger Fair Isolering cookies.", alternates: { canonical: "/cookiepolitik" } };
+export const metadata: Metadata = { title: "Cookiepolitik", description: `Sådan bruger ${site.name} cookies.`, alternates: { canonical: "/cookiepolitik" } };
 
 const body = `
 _Senest opdateret: december 2026_
@@ -12,7 +13,7 @@ Vi bruger cookies og lignende teknologier. Statistik- og marketingcookies sætte
 
 | Kategori | Formål | Udbyder | Varighed |
 |---|---|---|---|
-| Nødvendige | Gemmer dit cookievalg (localStorage \`fi_consent\`) og holder administratorer logget ind | Fair Isolering | 12 måneder / session |
+| Nødvendige | Gemmer dit cookievalg (localStorage \`fi_consent\`) og holder administratorer logget ind | ${site.name} | 12 måneder / session |
 | Statistik | Anonymiseret måling af besøg og brug af prisberegneren | Google Analytics 4 | op til 14 måneder |
 | Marketing | Måling af konverteringer fra annoncer | Google Ads | op til 90 dage |
 

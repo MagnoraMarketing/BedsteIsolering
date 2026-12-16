@@ -8,8 +8,8 @@ import { site } from "@/config/site";
 import { trust } from "@/config/trust";
 
 export const metadata: Metadata = {
-  title: "Om Fair Isolering – ærlig rådgivning og fair priser",
-  description: "Fair Isolering isolerer danske boliger med fokus på faglighed, gennemsigtige tilbud og ordentlig kommunikation. Mød virksomheden bag.",
+  title: `Om ${site.name} – ærlig rådgivning og fair priser`,
+  description: `${site.name} isolerer danske boliger med fokus på faglighed, gennemsigtige tilbud og ordentlig kommunikation. Mød virksomheden bag.`,
   alternates: { canonical: "/om-os" },
 };
 
@@ -29,7 +29,7 @@ export default function Page() {
             <Breadcrumbs items={[{ name: "Om os", href: "/om-os" }]} />
             <h1 className="mt-5 text-4xl leading-tight text-forest-900 md:text-5xl">Vi isolerer huse, som var det vores eget</h1>
             <p className="mt-5 text-lg leading-relaxed text-stone-700">
-              {site.name} blev skabt ud fra en enkel idé: Boligejere fortjener ærlig rådgivning og en fair pris – uden pres og uden overraskelser. Isolering er en af de mest rentable investeringer i en bolig, men kun når løsningen passer til huset.
+              {site.about}
             </p>
             <Link href="/prisberegner" className="btn-primary mt-8">Beregn din pris <ArrowRight size={17} /></Link>
           </div>
@@ -46,11 +46,13 @@ export default function Page() {
             </div>
           ))}
         </div>
-        {(trust.certifications.length > 0 || trust.insurance || site.cvr) && (
+        {(trust.certifications.length > 0 || trust.insurance || site.cvr || site.founded || site.owner) && (
           <div className="mt-12 rounded-3xl bg-forest-50 p-7">
             <h2 className="font-sans text-lg font-semibold text-forest-900">Dokumentation</h2>
             <ul className="mt-3 space-y-1 text-stone-700">
               {site.cvr && <li>CVR-nr.: {site.cvr}</li>}
+              {site.founded && <li>Etableret {site.founded}</li>}
+              {site.owner && <li>Indehaver: {site.owner}</li>}
               {trust.certifications.map((c) => <li key={c}>{c}</li>)}
               {trust.insurance && <li>{trust.insurance}</li>}
             </ul>

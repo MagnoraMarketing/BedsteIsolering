@@ -1,26 +1,42 @@
 /**
- * Centrale virksomhedsoplysninger. Værdierne sættes via miljøvariabler (se .env.example),
- * så de kan ændres uden kodeændringer. Tomme felter skjules automatisk på sitet.
+ * Centrale virksomhedsoplysninger. Værdierne kommer fra /kunde.json (se src/config/kunde.ts),
+ * så sitet kan tilpasses en ny kunde ved kun at ændre den fil. Tomme felter skjules automatisk.
  */
-const env = (v: string | undefined) => (v && v.trim() ? v.trim() : undefined);
+import { kunde } from "./kunde";
+
+const k = kunde;
 
 export const site = {
-  name: "Fair Isolering",
-  legalName: "Fair Isolering",
-  domain: "fairisolering.dk",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://fairisolering.dk").replace(/\/$/, ""),
-  tagline: "Professionel isolering af danske boliger",
-  description:
-    "Fair Isolering udfører hulmursisolering, loftisolering og efterisolering af danske boliger. Beregn en vejledende pris ud fra din adresse på under et minut.",
-  phone: env(process.env.NEXT_PUBLIC_COMPANY_PHONE),
-  email: env(process.env.NEXT_PUBLIC_COMPANY_EMAIL),
-  street: env(process.env.NEXT_PUBLIC_COMPANY_STREET),
-  postalCode: env(process.env.NEXT_PUBLIC_COMPANY_POSTAL),
-  city: env(process.env.NEXT_PUBLIC_COMPANY_CITY),
-  cvr: env(process.env.NEXT_PUBLIC_COMPANY_CVR),
-  openingHours: env(process.env.NEXT_PUBLIC_COMPANY_OPENING_HOURS) || "Man–fre 8–17",
+  name: k.virksomhed.navn,
+  legalName: k.virksomhed.juridiskNavn || k.virksomhed.navn,
+  domain: k.domaene.domaene,
+  url: k.domaene.url.replace(/\/$/, ""),
+  tagline: k.virksomhed.undertitel,
+  description: k.virksomhed.beskrivelse,
+  about: k.virksomhed.omOs,
+  founded: k.virksomhed.stiftet ?? undefined,
+  owner: k.virksomhed.indehaver,
+  phone: k.kontakt.telefon,
+  email: k.kontakt.email,
+  street: k.kontakt.adresse,
+  postalCode: k.kontakt.postnr,
+  city: k.kontakt.by,
+  cvr: k.virksomhed.cvr || undefined,
+  openingHours: k.kontakt.aabningstider,
+  region: k.omraader.hovedomraade,
+  google: k.google,
+  colors: k.farver,
+  video: k.praesentationsvideo ?? null,
   locale: "da_DK",
 };
+
+/** Indeksering tillades kun på Vercel-produktion (eller med INDEXERING="on"). Demo-/preview-links er noindex. */
+export const allowIndexing =
+  process.env.INDEXERING === "on" || (process.env.INDEXERING !== "off" && process.env.VERCEL_ENV === "production");
+
+/** Basis-URL til absolutte links (OG-billeder m.m.). På preview-deploys bruges preview-adressen, så delte demo-links får billede. */
+export const publicBaseUrl =
+  process.env.VERCEL_ENV === "preview" && process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : site.url;
 
 export function phoneHref(phone = site.phone) {
   return phone ? `tel:${phone.replace(/[^\d+]/g, "")}` : undefined;

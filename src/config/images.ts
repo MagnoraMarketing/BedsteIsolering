@@ -1,7 +1,7 @@
 import type { IllustrationKey } from "@/content/types";
 
 /**
- * Billeder. Læg Fair Isolerings EGNE fotos i /public/images og angiv stien her.
+ * Billeder. Læg kundens EGNE fotos i /public/images og angiv stien her.
  * Indtil da vises tegnede illustrationer (HouseScene). Brug gerne fotos af egne opgaver:
  * boring i fuger, indblæsning, færdige huse, holdet – ægte billeder konverterer bedst.
  */

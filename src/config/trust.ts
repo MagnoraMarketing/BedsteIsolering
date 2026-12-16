@@ -1,15 +1,20 @@
 /**
- * Tillidsoplysninger. Vises KUN når de er udfyldt – angiv kun det, Fair Isolering kan dokumentere.
+ * Tillidsoplysninger fra /kunde.json. Vises KUN når de er udfyldt – angiv kun det, virksomheden kan dokumentere.
  * (Ingen opdigtede garantier, certificeringer eller anmeldelser.)
  */
+import { kunde } from "./kunde";
+
 export const trust = {
   /** Fx 10 – vises som "X års garanti" når udfyldt */
-  guaranteeYears: null as number | null,
+  guaranteeYears: kunde.tillid.garantiAar ?? null,
   /** Fx ["Autoriseret ROCKWOOL-partner"] */
-  certifications: [] as string[],
+  certifications: kunde.tillid.certificeringer,
   /** Fx "Byg Garantiordning" eller forsikringsselskab */
-  insurance: null as string | null,
+  insurance: kunde.tillid.forsikring ?? null,
   /** Links til profiler med verificerede anmeldelser */
-  trustpilotUrl: process.env.NEXT_PUBLIC_TRUSTPILOT_URL || null,
-  googleReviewsUrl: process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || null,
+  trustpilotUrl: kunde.tillid.trustpilotUrl || process.env.NEXT_PUBLIC_TRUSTPILOT_URL || null,
+  googleReviewsUrl: kunde.google.mapsUrl || process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL || null,
+  /** Samlet Google-bedømmelse (vises kun med antal og link til profilen) */
+  googleRating: kunde.google.bedoemmelse ?? null,
+  googleReviewCount: kunde.google.antalAnmeldelser ?? null,
 };

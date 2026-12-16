@@ -1,4 +1,5 @@
 import type { ServicePage } from "./types";
+import { site } from "@/config/site";
 
 export const aeldreHuse: ServicePage = {
   showVideo: true,
@@ -214,7 +215,7 @@ Kun **arbejdslønnen** er fradragsberettiget – ikke materialer, maskinleje ell
 Fradraget indberettes på **skat.dk** under håndværkerfradrag, når du har betalt fakturaen.`,
     },
     {
-      h2: "Sådan hjælper Fair Isolering",
+      h2: `Sådan hjælper ${site.name}`,
       body: `Vores fakturaer opgør altid arbejdsløn og materialer hver for sig, så du nemt kan indberette fradraget. Har I mulighed for at fordele betalingen på to voksne, kan det være en fordel – spørg din bank eller revisor, hvis du er i tvivl om din konkrete situation.`,
     },
   ],

@@ -74,7 +74,7 @@ export function BuildingSketch({
           </g>
         );
       })}
-      <rect x="146" y={baseY - 48} width="28" height="48" rx="2" fill="#1f3d2f" />
+      <rect x="146" y={baseY - 48} width="28" height="48" rx="2" style={{ fill: "var(--color-forest-800)" }} />
     </svg>
   );
 }

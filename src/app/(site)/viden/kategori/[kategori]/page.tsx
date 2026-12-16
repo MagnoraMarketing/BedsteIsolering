@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { BlogGrid, CategoryNav } from "@/components/BlogList";
 import { CATEGORIES, categoryBySlug, getPublishedPosts } from "@/lib/blog";
+import { site } from "@/config/site";
 
 export const revalidate = 300;
 export function generateStaticParams() {
@@ -12,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ kategori: string }> }): Promise<Metadata> {
   const c = categoryBySlug((await params).kategori);
   if (!c) return {};
-  return { title: `${c.name} – artikler om isolering`, description: `Artikler om ${c.name.toLowerCase()} fra Fair Isolerings videnscenter.`, alternates: { canonical: `/viden/kategori/${c.slug}` } };
+  return { title: `${c.name} – artikler om isolering`, description: `Artikler om ${c.name.toLowerCase()} fra ${site.name}s videnscenter.`, alternates: { canonical: `/viden/kategori/${c.slug}` } };
 }
 
 export default async function Page({ params }: { params: Promise<{ kategori: string }> }) {

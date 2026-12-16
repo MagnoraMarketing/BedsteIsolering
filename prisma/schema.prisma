@@ -1,4 +1,4 @@
-// Fair Isolering – datamodel
+// Isoleringsfirma (skabelon) – datamodel
 // Kør `npx prisma migrate deploy` i produktion og `npm run db:seed` for startindhold.
 
 generator client {

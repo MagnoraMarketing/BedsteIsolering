@@ -1,4 +1,5 @@
 import type { ServicePage } from "./types";
+import { site } from "@/config/site";
 
 export const hulmursisolering: ServicePage = {
   showVideo: true,
@@ -119,7 +120,7 @@ _Eksemplet er illustrativt. Brug beregneren for et interval baseret på dit eget
 - eventuelle tillæg (lift, stillads, særlige facader)
 - arbejdsløn opgjort separat – det skal du bruge til håndværkerfradraget
 
-Hos Fair Isolering er alle punkter med i tilbuddet, og prisen ændrer sig ikke undervejs, medmindre I selv ønsker ændringer.`,
+Hos ${site.name} er alle punkter med i tilbuddet, og prisen ændrer sig ikke undervejs, medmindre I selv ønsker ændringer.`,
     },
   ],
   faq: [
