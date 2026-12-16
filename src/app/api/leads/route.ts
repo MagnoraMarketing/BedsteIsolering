@@ -1,5 +1,6 @@
 import type { Lead } from "@prisma/client";
 import { NextResponse } from "next/server";
+import { lookupEnergyLabel, energyLabelConfigured } from "@/lib/integrations/energy-label";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { calculate } from "@/lib/pricing/engine";
@@ -99,6 +100,13 @@ export async function POST(req: Request) {
     }
   }
 
+  // Energimærke (fra cachen, hvis kunden lige har set det i beregneren)
+  let energyLabel: object | undefined;
+  if (d.address && energyLabelConfigured()) {
+    const r = await lookupEnergyLabel(d.address).catch(() => null);
+    if (r?.available && r.label) energyLabel = r.label;
+  }
+
   const data = {
       name: d.name && d.name.length >= 2 ? d.name : "Ikke oplyst",
       phone: d.phone,
@@ -113,6 +121,7 @@ export async function POST(req: Request) {
       services: d.calc?.services ?? d.services,
       wallType: d.calc?.wallType,
       bbrData,
+      energyLabel,
       bbrConfirmed: d.bbrConfirmed as object | undefined,
       calculation,
       wallAreaM2,
@@ -139,7 +148,7 @@ export async function POST(req: Request) {
       message: data.message, address: data.address ?? null, addressId: data.addressId ?? null, postalCode: data.postalCode ?? null, city: data.city ?? null,
       pagePath: data.pagePath ?? null, services: data.services ?? [], wallType: data.wallType ?? null, bbrData: data.bbrData ?? null, bbrConfirmed: (data.bbrConfirmed ?? null) as Lead["bbrConfirmed"],
       calculation: (data.calculation ?? null) as Lead["calculation"], wallAreaM2: data.wallAreaM2 ?? null, atticAreaM2: data.atticAreaM2 ?? null, priceLow: data.priceLow ?? null, priceHigh: data.priceHigh ?? null,
-      privacyNoticeShownAt: now, consentText: data.consentText ?? null, utm: (data.utm ?? null) as Lead["utm"], internalNotes: null, notifiedAt: null,
+      privacyNoticeShownAt: now, consentText: data.consentText ?? null, utm: (data.utm ?? null) as Lead["utm"], internalNotes: null, notifiedAt: null, energyLabel: (data.energyLabel ?? null) as Lead["energyLabel"], bookingUid: null, bookingStart: null, bookingStatus: null,
     } as Lead;
   }
 

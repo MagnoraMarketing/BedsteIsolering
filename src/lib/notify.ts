@@ -2,6 +2,7 @@ import "server-only";
 import type { Lead } from "@prisma/client";
 import { site } from "@/config/site";
 import type { CalcResult } from "@/lib/pricing/engine";
+import type { EnergyLabelData } from "@/lib/energylabel/types";
 import { HOUSING_LABELS, ROOF_CODES, WALL_MATERIAL_CODES, label, type HousingCategory } from "@/lib/bbr/codes";
 
 /**
@@ -83,9 +84,19 @@ function leadRows(lead: Lead): [string, string][] {
     ["Beregnet pris (kunden har IKKE set den)", lead.priceLow ? `${kr(lead.priceLow)} – ${kr(lead.priceHigh)}` : "–"],
     ["Fradrag (skøn)", r ? `${kr(r.fradrag.value)} (${r.fradrag.adults} voksne)` : "–"],
     ["Årlig besparelse (skøn)", r?.savings?.annualKr ? kr(r.savings.annualKr) : "–"],
+    ...energyRows(lead.energyLabel as unknown as EnergyLabelData | null),
     ["Kommentar", lead.message ?? "–"],
     ["Kilde", `${lead.source}${lead.pagePath ? ` (${lead.pagePath})` : ""}`],
     ["Markedsføringssamtykke", lead.marketingConsent ? "Ja" : "Nej"],
+  ];
+}
+
+function energyRows(e: EnergyLabelData | null): [string, string][] {
+  if (!e) return [];
+  const ins = e.proposals.filter((p) => p.insulation);
+  return [
+    ["Energimærke", `${e.currentLabel ?? "?"}${e.possibleLabelProfitable ? ` → kan blive ${e.possibleLabelProfitable}` : ""}${e.expired ? " (udløbet)" : ""}`],
+    ["Isoleringsforslag i energimærket", ins.length ? ins.map((p) => `${p.headline || p.text}${p.savingsKr ? ` (besp. ${kr(p.savingsKr)}/år${p.investment ? `, inv. ${kr(p.investment)}` : ""})` : ""}`).join("; ") : "Ingen"],
   ];
 }
 

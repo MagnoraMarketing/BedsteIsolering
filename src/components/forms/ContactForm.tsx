@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { track } from "@/lib/track";
+import { saveBookingPrefill } from "@/lib/booking/prefill";
 
 /** Kort kontaktformular (3 felter + valgfri besked) til servicesider og kontaktsiden. */
 export function ContactForm({ source = "kontakt", title, compact = false }: { source?: string; title?: string; compact?: boolean }) {
@@ -38,6 +39,7 @@ export function ContactForm({ source = "kontakt", title, compact = false }: { so
         return;
       }
       track("generate_lead", { source });
+      saveBookingPrefill({ leadId: json.id, name: f.name, email: f.email, phone: f.phone, address: f.address || undefined });
       router.push(`/tak?kilde=${encodeURIComponent(source)}`);
     } catch {
       setErr("Vi kunne ikke sende din besked. Prøv igen.");

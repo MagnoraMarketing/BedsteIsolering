@@ -3,6 +3,8 @@ import { ArrowRight, Calculator as CalcIcon, Check, Phone } from "lucide-react";
 import type { ServicePage } from "@/content/types";
 import { pageTitles } from "@/content/pages";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { ProjectsStrip } from "@/components/projects/ProjectsStrip";
+import { serviceFromPath } from "@/lib/projects";
 import { Faq, faqSchema } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CtaBanner } from "@/components/ui/CtaBanner";
@@ -111,6 +113,8 @@ export function ServicePageView({ page }: { page: ServicePage }) {
           </div>
         </section>
       )}
+
+      <ProjectsStrip service={serviceFromPath(page.path)} title="Eksempler fra vores opgaver" className="bg-forest-50/50 py-16" />
 
       <section className="container-x py-16">
         <h2 className="mb-8 text-3xl text-forest-900 md:text-4xl">Ofte stillede spørgsmål</h2>
