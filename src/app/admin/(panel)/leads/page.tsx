@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { LeadStatus, Prisma } from "@prisma/client";
 import { Download, Search } from "lucide-react";
 import { prisma } from "@/lib/db";
-import { STATUS, STATUS_KEYS, SERVICE_LABEL } from "@/lib/lead-status";
+import { STATUS, STATUS_KEYS, SERVICE_LABEL, bookingLabel } from "@/lib/lead-status";
 
 const kr = (n?: number | null) => (n ? n.toLocaleString("da-DK") : "");
 
@@ -46,7 +46,7 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
                 <td className="p-3">{l.address ?? "–"}</td>
                 <td className="p-3">{l.services.map((s) => SERVICE_LABEL[s] ?? s).join(", ") || <span className="text-stone-700">{l.source}</span>}</td>
                 <td className="whitespace-nowrap p-3 text-right">{l.priceLow ? `${kr(l.priceLow)}–${kr(l.priceHigh)}` : "–"}</td>
-                <td className="p-3"><span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${STATUS[l.status].cls}`}>{STATUS[l.status].label}</span></td>
+                <td className="p-3"><span className={`whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${STATUS[l.status].cls}`}>{STATUS[l.status].label}</span>{bookingLabel(l) && <span className={`mt-1 block w-fit whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ${bookingLabel(l)!.cls}`}>{bookingLabel(l)!.text}</span>}</td>
               </tr>
             ))}
             {leads.length === 0 && <tr><td colSpan={6} className="p-6 text-center text-stone-700">Ingen leads matcher.</td></tr>}

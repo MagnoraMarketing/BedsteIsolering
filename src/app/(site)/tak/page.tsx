@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, Phone, BookOpen } from "lucide-react";
 import { phoneHref, site } from "@/config/site";
+import { BookingPanel } from "@/components/booking/BookingPanel";
 
 export const metadata: Metadata = { title: "Tak for din henvendelse", robots: { index: false, follow: false } };
 
@@ -36,6 +37,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ k
             </li>
           ))}
         </ol>
+        <BookingPanel />
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           {tel && <a href={tel} className="btn-dark"><Phone size={18} /> Haster det? Ring {site.phone}</a>}
           <Link href="/viden" className="btn-ghost"><BookOpen size={18} /> Læs om isolering imens</Link>
