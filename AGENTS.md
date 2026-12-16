@@ -41,7 +41,7 @@ Brug så få skridt som muligt. Læs ikke resten af kodebasen. Den er færdig.
 | Logoets farver (valgfrit) | `farver.primaer`, `farver.accent` | Hex som `#1d3557`. Primær skal være mørk nok til hvid tekst. `null` = standardgrøn |
 | – | `domaene.domaene` / `domaene.url` | Forslag: `<slug>.dk` / `https://<slug>.dk` |
 
-Felterne `virksomhed.cvr`, `tillid.*` og `praesentationsvideo` lader du stå tomme (`""` / `null` / `[]`),
+Felterne `virksomhed.cvr`, `tillid.*`, `booking.calUrl` og `praesentationsvideo` lader du stå tomme (`""` / `null` / `[]`),
 medmindre du har dokumentation for dem.
 
 ## Regler

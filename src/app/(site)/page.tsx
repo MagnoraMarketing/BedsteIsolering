@@ -4,6 +4,7 @@ import {
   ArrowRight, BadgeCheck, Calculator as CalcIcon, ClipboardCheck, FileText, Hammer, HandCoins, Handshake, Home, Leaf, MessagesSquare, Phone, Receipt, Ruler, ShieldCheck, Star, ThermometerSun, Wallet,
 } from "lucide-react";
 import { Calculator } from "@/components/calculator/Calculator";
+import { ProjectsStrip } from "@/components/projects/ProjectsStrip";
 import { SavingsCalculator } from "@/components/calculator/SavingsCalculator";
 import { HeroAddress } from "@/components/home/HeroAddress";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -312,6 +313,9 @@ export default async function HomePage() {
           </Reveal>
         </div>
       </section>
+
+      {/* Udførte opgaver – kun med kundens samtykke */}
+      <ProjectsStrip featured title="Før og efter: Udførte opgaver" intro="Se huse, vi har isoleret – med billeder, husets data og kundens egne ord." />
 
       {/* 9. KUNDEUDTALELSER – kun verificerede */}
       {reviews.length > 0 && (

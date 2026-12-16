@@ -45,6 +45,9 @@
     "forsikring": null,
     "trustpilotUrl": null
   },
+  "booking": {
+    "calUrl": null
+  },
   "farver": {
     "primaer": null,
     "accent": null

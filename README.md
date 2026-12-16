@@ -12,7 +12,10 @@ Next.js 15 (App Router, SSR/ISR) · TypeScript · Tailwind CSS v4 · Prisma + Po
 - **Prisberegner:** adresse → BBR (DanskAdresseAPI) → kunden bekræfter/retter → ydelse → vægtype/tykkelse → vejledende prisinterval inkl. håndværkerfradrag (antal voksne) og besparelse → lead
 - Leads i database + mailnotifikation, GDPR-samtykke, cookiebanner (Consent Mode v2), tak-side og konverteringsevents
 - Teknisk SEO: metadata, canonical, Open Graph-billede, sitemap, robots, schema (LocalBusiness, Service, FAQ, Article, Breadcrumb)
-- Administration: leads med status, prisparametre, blog, anmeldelser
+- **Energimærke** på adressen fra Energistyrelsens EMOData med isoleringsforslag og forventet besparelse (kræver EMO-adgang)
+- **Online booking af besigtigelse** via Cal.com på tak-siden, med webhook der kobler bookingen til leadet
+- **Udførte opgaver:** før/efter-galleri (/udfoerte-opgaver) med sammenligningsskyder, vist på forside, service- og områdesider
+- Administration: leads med status og bookinger, prisparametre, blog, udførte opgaver, anmeldelser
 
 Dokumentation i `docs/`:
 0. `00-tilpas-til-ny-kunde.md` – **tilpas sitet til en ny kunde ud fra Google Maps**

@@ -8,6 +8,7 @@ import { Faq, faqSchema } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { CtaBanner } from "@/components/ui/CtaBanner";
 import { ContactForm } from "@/components/forms/ContactForm";
+import { ProjectsStrip } from "@/components/projects/ProjectsStrip";
 import { HeroAddress } from "@/components/home/HeroAddress";
 import { Calculator } from "@/components/calculator/Calculator";
 import { Reveal } from "@/components/ui/Reveal";
@@ -85,6 +86,8 @@ export default async function AreaPage({ params }: { params: Promise<{ omraade: 
         <h2 className="mb-8 text-3xl text-forest-900">Spørgsmål fra boligejere i {a.name}</h2>
         <Faq items={a.faq} />
       </section>
+
+      <ProjectsStrip areaSlug={a.slug} title={`Udførte opgaver i ${a.name}`} className="py-12" />
 
       <section className="container-x pb-6">
         <div className="card grid gap-10 p-6 md:p-10 lg:grid-cols-[1fr_1.2fr]">
