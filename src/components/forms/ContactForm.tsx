@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Loader2 } from "lucide-react";
 import { track } from "@/lib/track";
+import { site } from "@/config/site";
 
 /** Kort kontaktformular (3 felter + valgfri besked) til servicesider og kontaktsiden. */
 export function ContactForm({ source = "kontakt", title, compact = false }: { source?: string; title?: string; compact?: boolean }) {
@@ -13,7 +14,7 @@ export function ContactForm({ source = "kontakt", title, compact = false }: { so
   const [err, setErr] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const startedAt = useRef(Date.now());
-  const consentText = "Ja tak, Fair Isolering må sende mig nyheder og gode råd om energiforbedring på e-mail. Samtykket kan altid trækkes tilbage.";
+  const consentText = `Ja tak, ${site.name} må sende mig nyheder og gode råd om energiforbedring på e-mail. Samtykket kan altid trækkes tilbage.`;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();

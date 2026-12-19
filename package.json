@@ -1,5 +1,5 @@
 {
-  "name": "fairisolering",
+  "name": "isoleringsfirma-skabelon",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "db:migrate": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "kunde:fra-maps": "node scripts/kunde-fra-google-maps.mjs",
+    "kunde:tjek": "tsx scripts/kunde-tjek.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

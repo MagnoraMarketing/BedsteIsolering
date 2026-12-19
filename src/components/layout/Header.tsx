@@ -28,7 +28,7 @@ export function Header() {
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? "bg-sand-50/90 shadow-[0_1px_0_rgb(16_33_25/0.06)] backdrop-blur-xl" : "bg-sand-50"}`}>
       <div className="container-x flex h-[72px] items-center justify-between gap-6">
-        <Link href="/" aria-label="Fair Isolering – forside" className="shrink-0">
+        <Link href="/" aria-label={`${site.name} – forside`} className="shrink-0">
           <Logo />
         </Link>
 

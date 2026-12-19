@@ -18,7 +18,14 @@ export function organizationSchema() {
     ...(site.street && {
       address: { "@type": "PostalAddress", streetAddress: site.street, postalCode: site.postalCode, addressLocality: site.city, addressCountry: "DK" },
     }),
-    areaServed: areas.map((a) => ({ "@type": "AdministrativeArea", name: a.name })),
+    areaServed: areas.length
+      ? areas.map((a) => ({ "@type": "AdministrativeArea", name: a.name }))
+      : [{ "@type": "AdministrativeArea", name: site.region || site.city || "Danmark" }],
+    ...(site.founded && { foundingDate: String(site.founded) }),
+    ...(site.google.mapsUrl && { hasMap: site.google.mapsUrl, sameAs: [site.google.mapsUrl] }),
+    ...(site.google.bedoemmelse && site.google.antalAnmeldelser && {
+      aggregateRating: { "@type": "AggregateRating", ratingValue: site.google.bedoemmelse, reviewCount: site.google.antalAnmeldelser, bestRating: 5 },
+    }),
     knowsAbout: ["Hulmursisolering", "Loftisolering", "Efterisolering", "Energirenovering"],
     priceRange: "$$",
   };

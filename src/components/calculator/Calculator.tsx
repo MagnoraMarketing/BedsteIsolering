@@ -13,6 +13,7 @@ import type { AddressSuggestion, BbrLookupResult, BuildingData } from "@/lib/bbr
 import type { Assessment } from "@/lib/bbr/assessment";
 import { HOUSING_LABELS, WALL_MATERIAL_CODES, type HeatSource, type HousingCategory } from "@/lib/bbr/codes";
 import { track } from "@/lib/track";
+import { site } from "@/config/site";
 
 type Step = 1 | 2 | 3 | 4 | 5;
 const STEPS = ["Adresse", "Din bolig", "Løsning", "Detaljer", "Din pris"];
@@ -577,7 +578,7 @@ function ResultStep({
   const [err, setErr] = useState<string | null>(null);
   const startedAt = useRef(Date.now());
   const billable = result.lines.filter((l) => l.eligible && l.areaM2 > 0);
-  const consentText = "Ja tak, Fair Isolering må sende mig nyheder og gode råd om energiforbedring på e-mail. Samtykket kan altid trækkes tilbage.";
+  const consentText = `Ja tak, ${site.name} må sende mig nyheder og gode råd om energiforbedring på e-mail. Samtykket kan altid trækkes tilbage.`;
   void cfg; // prisparametre bruges ikke længere i visningen – prisen sendes ikke til kunden på siden
 
   async function submit(e: React.FormEvent) {

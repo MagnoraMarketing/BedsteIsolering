@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { site } from "@/config/site";
 import { md } from "@/lib/markdown";
 
-export const metadata: Metadata = { title: "Privatlivspolitik", description: "Sådan behandler Fair Isolering dine personoplysninger.", alternates: { canonical: "/privatlivspolitik" } };
+export const metadata: Metadata = { title: "Privatlivspolitik", description: `Sådan behandler ${site.name} dine personoplysninger.`, alternates: { canonical: "/privatlivspolitik" } };
 
 const company = [site.legalName, site.street && `${site.street}, ${site.postalCode} ${site.city}`, site.cvr && `CVR ${site.cvr}`, site.email].filter(Boolean).join(" · ");
 

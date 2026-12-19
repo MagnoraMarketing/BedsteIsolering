@@ -1,0 +1,56 @@
+{
+  "virksomhed": {
+    "navn": "Fair Isolering",
+    "juridiskNavn": "Fair Isolering",
+    "undertitel": "Isolering & energiforbedring",
+    "beskrivelse": "Fair Isolering udfører hulmursisolering, loftisolering og efterisolering af danske boliger. Beregn en vejledende pris ud fra din adresse på under et minut.",
+    "cvr": "",
+    "stiftet": null,
+    "indehaver": "",
+    "omOs": "Fair Isolering blev skabt ud fra en enkel idé: Boligejere fortjener ærlig rådgivning og en fair pris – uden pres og uden overraskelser. Isolering er en af de mest rentable investeringer i en bolig, men kun når løsningen passer til huset."
+  },
+  "domaene": {
+    "domaene": "fairisolering.dk",
+    "url": "https://fairisolering.dk"
+  },
+  "kontakt": {
+    "telefon": "",
+    "email": "",
+    "adresse": "",
+    "postnr": "",
+    "by": "",
+    "aabningstider": "Man–fre 8–17"
+  },
+  "google": {
+    "mapsUrl": "",
+    "placeId": "",
+    "bedoemmelse": null,
+    "antalAnmeldelser": null,
+    "anmeldelser": []
+  },
+  "omraader": {
+    "landingssider": [
+      "koebenhavn",
+      "nordsjaelland",
+      "aarhus",
+      "odense",
+      "aalborg",
+      "trekantomraadet"
+    ],
+    "hovedomraade": ""
+  },
+  "tillid": {
+    "garantiAar": null,
+    "certificeringer": [],
+    "forsikring": null,
+    "trustpilotUrl": null
+  },
+  "farver": {
+    "primaer": null,
+    "accent": null
+  },
+  "praesentationsvideo": {
+    "mp4": "/video/praesentation-fair-isolering.mp4",
+    "poster": "/video/praesentation-fair-isolering-poster.jpg"
+  }
+}

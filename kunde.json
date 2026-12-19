@@ -1,0 +1,46 @@
+{
+  "virksomhed": {
+    "navn": "Isoleringsfirma Eksempel",
+    "juridiskNavn": "Isoleringsfirma Eksempel ApS",
+    "undertitel": "Isolering & energiforbedring",
+    "beskrivelse": "Isoleringsfirma Eksempel udfører hulmursisolering, loftisolering og efterisolering af boliger. Beregn en vejledende pris ud fra din adresse.",
+    "cvr": "",
+    "stiftet": null,
+    "indehaver": "",
+    "omOs": "Isoleringsfirma Eksempel blev skabt ud fra en enkel idé: Boligejere fortjener ærlig rådgivning og en fair pris – uden pres og uden overraskelser. Isolering er en af de mest rentable investeringer i en bolig, men kun når løsningen passer til huset."
+  },
+  "domaene": {
+    "domaene": "isoleringsfirma-eksempel.dk",
+    "url": "https://isoleringsfirma-eksempel.dk"
+  },
+  "kontakt": {
+    "telefon": "",
+    "email": "",
+    "adresse": "",
+    "postnr": "",
+    "by": "",
+    "aabningstider": "Man–fre 8–17"
+  },
+  "google": {
+    "mapsUrl": "",
+    "placeId": "",
+    "bedoemmelse": null,
+    "antalAnmeldelser": null,
+    "anmeldelser": []
+  },
+  "omraader": {
+    "landingssider": ["koebenhavn", "nordsjaelland", "aarhus", "odense", "aalborg", "trekantomraadet"],
+    "hovedomraade": ""
+  },
+  "tillid": {
+    "garantiAar": null,
+    "certificeringer": [],
+    "forsikring": null,
+    "trustpilotUrl": null
+  },
+  "farver": {
+    "primaer": null,
+    "accent": null
+  },
+  "praesentationsvideo": null
+}

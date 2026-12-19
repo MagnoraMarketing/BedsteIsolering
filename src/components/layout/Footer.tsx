@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin, Phone, Clock } from "lucide-react";
+import { Mail, MapPin, Phone, Clock, Star } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { phoneHref, site } from "@/config/site";
 import { areas } from "@/content/areas";
@@ -32,7 +32,7 @@ const cols = [
   {
     title: "Virksomheden",
     links: [
-      ["Om Fair Isolering", "/om-os"],
+      [`Om ${site.name}`, "/om-os"],
       ["Videnscenter", "/viden"],
       ["Kontakt", "/kontakt"],
       ["Privatlivspolitik", "/privatlivspolitik"],
@@ -60,6 +60,16 @@ export function Footer() {
               <li className="inline-flex items-center gap-2.5"><MapPin size={16} className="text-clay-500" /> {site.street}, {site.postalCode} {site.city}</li>
             )}
             <li className="flex items-center gap-2.5"><Clock size={16} className="text-clay-500" /> {site.openingHours}</li>
+            {site.google.mapsUrl && (
+              <li>
+                <a href={site.google.mapsUrl} target="_blank" rel="noopener" className="inline-flex items-center gap-2.5 hover:text-white">
+                  <Star size={16} className="text-clay-500" fill="currentColor" />
+                  {site.google.bedoemmelse && site.google.antalAnmeldelser
+                    ? `${site.google.bedoemmelse.toLocaleString("da-DK")} ud af 5 på Google (${site.google.antalAnmeldelser} anmeldelser)`
+                    : "Find os på Google Maps"}
+                </a>
+              </li>
+            )}
           </ul>
         </div>
         {cols.map((c) => (
@@ -73,7 +83,7 @@ export function Footer() {
           </div>
         ))}
       </div>
-      <div className="border-t border-white/10">
+      {areas.length > 0 && <div className="border-t border-white/10">
         <div className="container-x py-6">
           <p className="text-sm text-white/55">
             <span className="mr-2 font-medium text-white/75">Vi isolerer bl.a. i:</span>
@@ -85,7 +95,7 @@ export function Footer() {
             ))}
           </p>
         </div>
-      </div>
+      </div>}
       <div className="border-t border-white/10">
         <div className="container-x flex flex-col gap-2 py-6 text-sm text-white/50 sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {site.legalName}{site.cvr ? ` · CVR ${site.cvr}` : ""}</p>
