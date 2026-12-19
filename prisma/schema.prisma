@@ -61,11 +61,20 @@ model Lead {
   // Tracking (uden persondata)
   utm Json?
 
+  // Energimærke fra Energistyrelsen (EMOData) på opslagstidspunktet
+  energyLabel Json?
+
+  // Online booking af besigtigelse (Cal.com-webhook)
+  bookingUid    String?
+  bookingStart  DateTime?
+  bookingStatus String? // "booket" | "flyttet" | "aflyst"
+
   // Internt
   internalNotes String?
   notifiedAt    DateTime?
 
   @@index([status])
+  @@index([bookingUid])
   @@index([createdAt])
 }
 
@@ -119,4 +128,38 @@ model ApiCache {
   value     Json
   expiresAt DateTime
   createdAt DateTime @default(now())
+}
+
+/// Udført opgave til galleriet (/udfoerte-opgaver). Kun rigtige opgaver med kundens accept.
+model Project {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  title           String
+  summary         String // kort tekst til oversigter
+  body            String? // Markdown: forløb, udfordringer, løsning
+  city            String
+  areaSlug        String? // kobling til områdeside, fx "aarhus"
+  houseType       String? // fx "Parcelhus"
+  yearBuilt       Int?
+  services        String[] // "hulmur" | "loft" | "efterisolering"
+  wallAreaM2      Int?
+  atticAreaM2     Int?
+  insulationMm    Int?
+  material        String? // fx "Papiruld", "Granulat"
+  durationText    String? // fx "1 dag"
+  priceText       String? // valgfri, fx "ca. 24.000 kr. inkl. moms"
+  savingsText     String? // valgfri, fx "ca. 6.500 kr. om året (kundens oplysning)"
+  energyBefore    String? // energimærke før, fx "E"
+  energyAfter     String?
+  quote           String?
+  quoteAuthor     String? // fx "Mette, husejer" – kun med samtykke
+  images          Json? // [{ url, alt, kind: "foer" | "efter" | "under" }]
+  completedAt     DateTime?
+  featured        Boolean   @default(false)
+  published       Boolean   @default(false)
+  customerConsent Boolean   @default(false) // kunden har accepteret offentliggørelse
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([published, completedAt])
 }

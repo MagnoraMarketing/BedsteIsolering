@@ -26,6 +26,8 @@ export const site = {
   region: k.omraader.hovedomraade,
   google: k.google,
   colors: k.farver,
+  /** Kundens egen Cal.com-begivenhed til booking af besigtigelse (tom = bookingpanelet skjules) */
+  bookingUrl: k.booking.calUrl || process.env.NEXT_PUBLIC_BOOKING_URL || "",
   video: k.praesentationsvideo ?? null,
   locale: "da_DK",
 };

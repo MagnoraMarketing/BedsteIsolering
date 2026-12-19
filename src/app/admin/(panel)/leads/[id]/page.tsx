@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Mail, Phone, Trash2 } from "lucide-react";
+import { ArrowLeft, Mail, Phone, Trash2, CalendarCheck } from "lucide-react";
 import { prisma } from "@/lib/db";
-import { STATUS, STATUS_KEYS, SERVICE_LABEL } from "@/lib/lead-status";
+import { STATUS, STATUS_KEYS, SERVICE_LABEL, bookingLabel } from "@/lib/lead-status";
 import type { CalcResult } from "@/lib/pricing/engine";
 import { updateLead, deleteLead } from "./actions";
+import type { EnergyLabelData } from "@/lib/energylabel/types";
+import { LabelBadge } from "@/components/calculator/EnergyLabelCard";
 
 const kr = (n?: number | null) => (n == null ? "–" : `${Math.round(n).toLocaleString("da-DK")} kr.`);
 
@@ -40,6 +42,7 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
   const calc = stored?.result ?? null;
   const bbr = l.bbrData as Record<string, unknown> | null;
   const primary = (bbr?.primary ?? bbr) as Record<string, unknown> | null;
+  const energy = l.energyLabel as unknown as EnergyLabelData | null;
   const update = updateLead.bind(null, l.id);
   const del = deleteLead.bind(null, l.id);
 
@@ -51,6 +54,11 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
         <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${STATUS[l.status].cls}`}>{STATUS[l.status].label}</span>
       </div>
       <p className="mt-1 text-sm text-stone-700">Modtaget {l.createdAt.toLocaleString("da-DK")} · kilde: {l.source}{l.pagePath ? ` (${l.pagePath})` : ""}</p>
+      {bookingLabel(l) && (
+        <p className={`mt-3 inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium ${bookingLabel(l)!.cls}`}>
+          <CalendarCheck size={16} /> {bookingLabel(l)!.text}{l.bookingStatus === "flyttet" ? " (flyttet af kunden)" : ""}
+        </p>
+      )}
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1fr_340px]">
         <div className="space-y-5">
@@ -80,6 +88,31 @@ export default async function LeadDetail({ params }: { params: Promise<{ id: str
                 </tbody>
               </table>
               {calc.warnings?.length > 0 && <ul className="mt-3 list-disc pl-5 text-sm text-clay-700">{calc.warnings.map((w) => <li key={w}>{w}</li>)}</ul>}
+            </section>
+          )}
+
+          {energy && (
+            <section className="card p-5">
+              <div className="flex flex-wrap items-center gap-3">
+                <h2 className="font-sans font-semibold text-forest-900">Energimærke</h2>
+                <LabelBadge label={energy.currentLabel} size="sm" />
+                {energy.possibleLabelProfitable && <span className="text-sm text-stone-700">→ kan blive <strong>{energy.possibleLabelProfitable}</strong> med rentable forslag</span>}
+                {energy.expired && <span className="rounded-full bg-clay-100 px-2 py-0.5 text-xs text-clay-700">Udløbet</span>}
+                {energy.pdfUrl && <a href={energy.pdfUrl} target="_blank" rel="noopener noreferrer" className="ml-auto text-sm text-forest-600 underline">Åbn energimærke (PDF)</a>}
+              </div>
+              <table className="mt-3 w-full text-sm">
+                <thead className="text-left text-xs uppercase tracking-wider text-stone-700"><tr><th className="py-1.5">Forslag</th><th className="py-1.5 text-right">Investering</th><th className="py-1.5 text-right">Besparelse/år</th></tr></thead>
+                <tbody className="divide-y divide-forest-900/5">
+                  {energy.proposals.map((p, i) => (
+                    <tr key={i} className={p.insulation ? "font-medium text-forest-900" : "text-stone-700"}>
+                      <td className="py-2 pr-3">{p.headline || p.text}{p.profitable ? " ✓" : ""}</td>
+                      <td className="py-2 text-right">{p.investment ? kr(p.investment) : "–"}</td>
+                      <td className="py-2 text-right">{p.savingsKr ? kr(p.savingsKr) : "–"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p className="mt-2 text-xs text-stone-700">Kilde: Energistyrelsen (EMOData). ✓ = rentabelt ifølge energimærket. Isoleringsforslag er fremhævet.</p>
             </section>
           )}
 

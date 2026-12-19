@@ -29,7 +29,14 @@
     "anmeldelser": []
   },
   "omraader": {
-    "landingssider": ["koebenhavn", "nordsjaelland", "aarhus", "odense", "aalborg", "trekantomraadet"],
+    "landingssider": [
+      "koebenhavn",
+      "nordsjaelland",
+      "aarhus",
+      "odense",
+      "aalborg",
+      "trekantomraadet"
+    ],
     "hovedomraade": ""
   },
   "tillid": {
@@ -37,6 +44,9 @@
     "certificeringer": [],
     "forsikring": null,
     "trustpilotUrl": null
+  },
+  "booking": {
+    "calUrl": null
   },
   "farver": {
     "primaer": null,

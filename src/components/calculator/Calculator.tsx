@@ -3,9 +3,12 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import {
-  ArrowLeft, ArrowRight, Check, CheckCircle2, Database, Home, Info, Loader2, Lock, PencilLine, Ruler, ShieldCheck, Sparkles, Users,
+  ArrowLeft, ArrowRight, Check, CheckCircle2, Database, Home, Info, Leaf, Loader2, Lock, PencilLine, Ruler, ShieldCheck, Sparkles, Users,
 } from "lucide-react";
 import { AddressAutocomplete } from "./AddressAutocomplete";
+import { saveBookingPrefill } from "@/lib/booking/prefill";
+import { EnergyLabelCard } from "./EnergyLabelCard";
+import type { EnergyLabelData } from "@/lib/energylabel/types";
 import { BuildingSketch } from "./BuildingSketch";
 import { calculate, type CalcInput, type WallType } from "@/lib/pricing/engine";
 import { defaultPricing, type PricingConfig, type ServiceKey } from "@/lib/pricing/config";
@@ -88,6 +91,7 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
   const [wallOverride, setWallOverride] = useState("");
   const [atticOverride, setAtticOverride] = useState("");
   const [imgOk, setImgOk] = useState(true);
+  const [energyLabel, setEnergyLabel] = useState<EnergyLabelData | null>(null);
   const resultTracked = useRef(false);
 
   useEffect(() => {
@@ -125,6 +129,17 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
     setLoadingBbr(true);
     setManual(false);
     setImgOk(true);
+    setEnergyLabel(null);
+    // Energimærke hentes parallelt (vises kun, hvis Energistyrelsens service er sat op)
+    fetch(`/api/energy-label?q=${encodeURIComponent(a.text)}`)
+      .then((r) => r.json())
+      .then((j) => {
+        if (j.available && j.label) {
+          setEnergyLabel(j.label);
+          track("energy_label_found", { label: j.label.currentLabel });
+        }
+      })
+      .catch(() => {});
     try {
       const res = await fetch(`/api/bbr?id=${encodeURIComponent(a.id)}`);
       const json = await res.json();
@@ -153,6 +168,7 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
 
   function startManual() {
     setBbr(null);
+    setEnergyLabel(null);
     setHouse(emptyHouse);
     setManual(true);
     setUseThickness(true);
@@ -316,6 +332,7 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
                   {!!bbr?.others.length && <Row k="Øvrige bygninger" v={bbr.others.map((o) => o.usageText ?? "Bygning").join(", ")} />}
                 </dl>
               )}
+              {energyLabel && <EnergyLabelCard label={energyLabel} />}
               {assessment?.notes.length ? (
                 <ul className="mt-4 space-y-2 text-sm text-stone-700">
                   {assessment.notes.map((n) => <li key={n} className="flex gap-2"><Info size={16} className="mt-0.5 shrink-0 text-forest-500" /> {n}</li>)}
@@ -335,6 +352,7 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
                 {(Object.keys(SERVICE_INFO) as ServiceKey[]).filter((k) => cfg.services[k].enabled).map((k) => {
                   const on = services.includes(k);
                   const notSuitable = k === "hulmur" && (wallType === "massiv" || wallType === "trae") && assessment?.wallConfidence !== "lav";
+                  const recommended = energyLabel?.proposals.some((p) => p.service === k);
                   return (
                     <button
                       key={k}
@@ -348,6 +366,7 @@ export function Calculator({ embedded = false, sourcePath }: { embedded?: boolea
                         <span className="block text-[17px] font-semibold text-forest-900">{SERVICE_INFO[k].title}</span>
                         <span className="block text-sm text-stone-700">{SERVICE_INFO[k].text}</span>
                         {notSuitable && <span className="mt-1 block text-sm font-medium text-clay-700">BBR tyder på, at huset ikke har hulmur – se efterisolering.</span>}
+                        {recommended && <span className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-forest-100 px-2.5 py-0.5 text-xs font-semibold text-forest-800"><Leaf size={12} /> Anbefalet i husets energimærke</span>}
                       </span>
                     </button>
                   );
@@ -616,6 +635,7 @@ function ResultStep({
         return;
       }
       track("generate_lead", { source: "beregner", value: result.totalMid, services: input.services.join(",") });
+      saveBookingPrefill({ leadId: json.id, email: form.email, phone: form.phone, address: house.address || undefined });
       router.push(`/tak?kilde=beregner`);
     } catch {
       setErr("Vi kunne ikke sende din forespørgsel. Tjek din forbindelse og prøv igen.");

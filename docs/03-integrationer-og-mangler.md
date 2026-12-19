@@ -62,6 +62,20 @@ Billeder hentes server-side (nøglen eksponeres aldrig) og caches.
 - **Prisparametre:** alle priser, tillæg, rabatter, fradragssatser, varmepriser og U-værdier. Versioneres.
 - **Blog:** opret/redigér artikler i Markdown, SEO-felter, FAQ (giver FAQ-schema), kladde/publicér.
 - **Anmeldelser:** kun verificerede anmeldelser med kildelink kan publiceres.
+- **Udførte opgaver:** før/efter-cases med billeder, husets data, energimærke før/efter og kundecitat. Kan kun udgives med kundens samtykke.
+
+## 5a. Energimærke (Energistyrelsen EMOData)
+- Når kunden vælger adresse, slås husets energimærke op (`/api/energy-label`), og der vises mærke, gyldighed, mærket efter rentable forbedringer samt isoleringsforslagene med forventet årlig besparelse. Servicer, som energimærket anbefaler, markeres i beregneren.
+- Investeringsbeløbet fra energimærket vises **ikke** for kunden (prisen gives personligt), men står i admin og i sælgermailen.
+- Kræver brugernavn/adgangskode til EMOData fra Energistyrelsen (`EMO_USERNAME`, `EMO_PASSWORD`). Uden dem er funktionen skjult. Opslag caches i 30 dage.
+- Kilder: [Energistyrelsen – EMOData-adgang](https://ens.dk) og API-beskrivelsen [emoweb.dk/emodata/api-docs](https://emoweb.dk/emodata/api-docs/swagger.json).
+
+## 5b. Online booking af besigtigelse (Cal.com)
+1. Opret en gratis Cal.com-konto til Fair Isolering og en begivenhed "Besigtigelse" (fx 45 min, med telefonnummer som felt og jeres arbejdstider). Forbind den til jeres kalender.
+2. Sæt `NEXT_PUBLIC_BOOKING_URL` til begivenhedens link og redeploy. Kalenderen vises så på tak-siden og på /gratis-besigtigelse – forudfyldt med kundens navn, e-mail, telefon og adresse. Den indlæses først ved klik (ingen tredjepartscookies før).
+3. Under Cal.com → Settings → Developer → Webhooks: tilføj `https://fairisolering.dk/api/webhooks/booking` med triggerne *Booking Created*, *Rescheduled* og *Cancelled* og en hemmelighed; sæt samme hemmelighed i `CAL_WEBHOOK_SECRET`.
+4. Bookingen kobles til leadet (via lead-id eller e-mail) og vises i admin (overblik, liste og lead-detalje). Bookinger uden lead oprettes som nyt lead med kilde "booking".
+- Andre bookingsystemer (fx Calendly) kan bruges som almindeligt link uden forudfyldning og webhook.
 
 ## 6. Drift / deployment (anbefalet)
 - **Hosting:** Vercel (Next.js SSR/ISR) – region `fra1`/`arn1`.

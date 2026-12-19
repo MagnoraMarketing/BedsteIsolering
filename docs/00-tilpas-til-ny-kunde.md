@@ -37,7 +37,8 @@ postnummeret. Det skriver `kunde.json` og gemmer en kopi i `kunder/<slug>.json`.
 
 1. **Preview-links skal være offentlige:** Project → Settings → Deployment Protection → slå *Vercel
    Authentication* fra for Preview. Ellers møder firmaerne en Vercel-login.
-2. **Miljøvariabler til Preview:** `DANSKADRESSEAPI_KEY` (BBR i prisberegneren), `DATABASE_URL`,
+2. **Miljøvariabler til Preview:** `DANSKADRESSEAPI_KEY` (BBR i prisberegneren), `EMO_USERNAME` og
+   `EMO_PASSWORD` (energimærke), `DATABASE_URL`,
    `LEAD_NOTIFY_EMAIL` (din egen mail, så du ser, når en demo bliver testet) og
    `SEND_CUSTOMER_CONFIRMATION=false` (demo-sites sender ikke kvitteringsmails til besøgende).
 3. **Google-nøgle til agenterne (valgfri):** opret en API-nøgle i Google Cloud med *Places API (New)*
@@ -76,6 +77,7 @@ Demo-sites er altid `noindex`. Kun Vercel-produktion (`VERCEL_ENV=production`) �
 | `omraader.landingssider` | Hvilke områdesider der findes: `koebenhavn`, `nordsjaelland`, `aarhus`, `odense`, `aalborg`, `trekantomraadet` |
 | `omraader.hovedomraade` | Bruges, når der ingen områdeside er ("Vi isolerer boliger i …") |
 | `tillid.*` | Garanti, certificeringer, forsikring, Trustpilot. Vises kun, når de er udfyldt |
+| `booking.calUrl` | Kundens Cal.com-link til booking af besigtigelse. `null` = bookingpanelet skjules |
 | `farver.primaer`, `farver.accent` | Hele farvepaletten afledes af de to farver. `null` = standard skovgrøn/kobber |
 | `praesentationsvideo` | `{ "mp4": "/video/….mp4", "poster": "/video/….jpg" }` eller `null` (så vises en illustration) |
 

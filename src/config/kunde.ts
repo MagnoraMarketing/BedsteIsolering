@@ -63,6 +63,7 @@ export const kundeSchema = z.object({
     forsikring: valgfri,
     trustpilotUrl: valgfri,
   }),
+  booking: z.object({ calUrl: valgfri }).default({ calUrl: undefined }),
   farver: z.object({ primaer: hex, accent: hex }).default({ primaer: null, accent: null }),
   praesentationsvideo: z
     .object({ mp4: tekst.min(1), poster: tekst.min(1) })

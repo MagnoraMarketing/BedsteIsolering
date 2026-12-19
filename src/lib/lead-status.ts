@@ -10,3 +10,11 @@ export const STATUS: Record<LeadStatus, { label: string; cls: string }> = {
 };
 export const STATUS_KEYS = Object.keys(STATUS) as LeadStatus[];
 export const SERVICE_LABEL: Record<string, string> = { hulmur: "Hulmur", loft: "Loft", efterisolering: "Efterisolering" };
+
+/** Visning af en besigtigelse booket via Cal.com */
+export function bookingLabel(l: { bookingStart: Date | null; bookingStatus: string | null }) {
+  if (!l.bookingStatus) return null;
+  const when = l.bookingStart?.toLocaleString("da-DK", { timeZone: "Europe/Copenhagen", weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+  const cancelled = l.bookingStatus === "aflyst";
+  return { text: cancelled ? `Besigtigelse aflyst${when ? ` (${when})` : ""}` : `Besigtigelse ${when ?? "booket"}`, cls: cancelled ? "bg-stone-200 text-stone-700" : "bg-clay-100 text-clay-700" };
+}

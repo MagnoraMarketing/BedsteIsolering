@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpen, Gauge, Inbox, LogOut, SlidersHorizontal, Star, ExternalLink } from "lucide-react";
+import { BookOpen, Gauge, Inbox, LogOut, SlidersHorizontal, Star, ExternalLink, Camera } from "lucide-react";
 import { Logo } from "@/components/ui/Logo";
 import { requireAdmin } from "@/lib/admin";
 
@@ -10,6 +10,7 @@ const nav = [
   { href: "/admin/leads", label: "Leads", icon: Inbox },
   { href: "/admin/priser", label: "Prisparametre", icon: SlidersHorizontal },
   { href: "/admin/blog", label: "Blog", icon: BookOpen },
+  { href: "/admin/opgaver", label: "Udførte opgaver", icon: Camera },
   { href: "/admin/anmeldelser", label: "Anmeldelser", icon: Star },
 ];
 
